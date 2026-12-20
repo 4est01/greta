@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ly vagy j? · Ö vagy ő? – helyesíráskvíz 3. osztályosoknak</title>
+<style>
+:root{
+  --bg1:#eef2ff; --bg2:#e6f7f5; --card:#ffffff; --ink:#1d2340; --ink2:#5b6386;
+  --brand:#5b5bd6; --brand2:#7c5cff; --teal:#0fa3a3; --amber:#f0a020; --pink:#e8528f;
+  --ok:#1aa15c; --okbg:#e7f8ee; --bad:#d64545; --badbg:#fdecec; --line:#e6e8f5;
+  --r:22px; --shadow:0 10px 30px rgba(30,40,90,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color:var(--ink); background:linear-gradient(160deg,var(--bg1),var(--bg2));
+  min-height:100vh; line-height:1.45;
+}
+button{font-family:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:14px 14px 40px}
+
+/* ---------- fejléc ---------- */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 2px 16px}
+.logo{font-weight:800;font-size:1.15rem;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand2),var(--teal));color:#fff;font-size:1rem;box-shadow:var(--shadow)}
+.nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav button{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;
+  padding:8px 13px;font-size:.86rem;font-weight:700;cursor:pointer;transition:.15s}
+.nav button:hover{border-color:var(--brand);color:var(--brand)}
+.nav button.active{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* ---------- kártyák ---------- */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+.hero{background:linear-gradient(135deg,#5b5bd6,#7c5cff 55%,#0fa3a3);color:#fff;border-radius:26px;
+  padding:22px;margin-bottom:14px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:1.6rem;line-height:1.2;letter-spacing:-.5px}
+.hero p{margin:0;opacity:.94;font-size:.96rem}
+.hero .emo{font-size:1.9rem;line-height:1;margin-bottom:8px}
+h2.sec{font-size:1rem;margin:0 0 10px;display:flex;align-items:center;gap:8px;color:var(--ink)}
+h2.sec .n{width:24px;height:24px;border-radius:8px;background:var(--bg1);display:grid;place-items:center;
+  font-size:.78rem;color:var(--brand);font-weight:800}
+.sub{color:var(--ink2);font-size:.86rem;margin:-4px 0 12px}
+
+/* ---------- chippek ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:14px;padding:10px 14px;font-weight:700;
+  font-size:.95rem;cursor:pointer;color:var(--ink2);transition:.15s;display:flex;align-items:center;gap:7px}
+.chip:hover{border-color:#c9cdf0}
+.chip[aria-pressed="true"],.chip.on{border-color:var(--brand);background:#f1f1ff;color:var(--brand)}
+.chip .k{font-size:.72rem;opacity:.7;font-weight:700}
+.chip.big{font-size:1.35rem;padding:12px 20px;border-radius:16px}
+
+/* ---------- gombok ---------- */
+.btn{border:0;border-radius:16px;padding:15px 22px;font-size:1.05rem;font-weight:800;cursor:pointer;transition:.15s}
+.btn.primary{background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;box-shadow:0 8px 22px rgba(91,91,214,.35)}
+.btn.primary:hover{transform:translateY(-1px)}
+.btn.ghost{background:#fff;border:2px solid var(--line);color:var(--ink2)}
+.btn.ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn.small{padding:10px 14px;font-size:.9rem;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
+
+/* ---------- kapcsoló ---------- */
+.switch{display:flex;align-items:center;gap:10px;padding:9px 0;font-size:.95rem;font-weight:600;color:var(--ink2)}
+.switch input{width:22px;height:22px;accent-color:var(--brand)}
+
+/* ---------- kvíz ---------- */
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.prog{flex:1;min-width:120px;height:10px;background:#e8eaf7;border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--teal));width:0;transition:width .3s}
+.qcount{font-weight:800;font-size:.9rem;color:var(--ink2);white-space:nowrap}
+.score{display:flex;gap:6px;font-weight:800;font-size:.85rem}
+.pill{padding:4px 10px;border-radius:99px}
+.pill.g{background:var(--okbg);color:var(--ok)}
+.pill.r{background:var(--badbg);color:var(--bad)}
+.timerwrap{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.9rem;color:var(--ink2)}
+.tbar{width:120px;height:10px;background:#e8eaf7;border-radius:99px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--teal);transition:width .1s linear}
+.tbar.warn i{background:var(--amber)} .tbar.danger i{background:var(--bad)}
+
+.qcard{text-align:center;padding:22px 18px 20px}
+.qcat{display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  padding:5px 12px;border-radius:99px;background:var(--bg1);color:var(--brand);margin-bottom:14px}
+.word{font-size:clamp(2rem,9vw,3.4rem);font-weight:800;letter-spacing:2px;line-height:1.15;margin:6px 0 4px;word-break:break-word}
+.gap{display:inline-grid;place-items:center;min-width:.95em;height:1.05em;margin:0 2px;padding:0 .12em;
+  border:3px dashed var(--brand2);border-radius:12px;background:#f4f2ff;color:var(--brand2);font-size:.82em;
+  vertical-align:-.06em;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.gap.filled{border-style:solid;background:#e7f8ee;border-color:var(--ok);color:var(--ok);animation:none}
+.gap.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad);animation:none}
+.hint{color:var(--ink2);font-size:1rem;margin:10px 0 16px}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.opt{min-width:96px;min-height:66px;border-radius:18px;border:2px solid var(--line);background:#fff;
+  font-size:1.6rem;font-weight:800;cursor:pointer;color:var(--ink);transition:.12s;padding:6px 18px}
+.opt:hover:not(:disabled){border-color:var(--brand);transform:translateY(-2px)}
+.opt:active{transform:scale(.97)}
+.opt.small{font-size:1rem;min-height:52px;min-width:auto;padding:8px 14px;color:var(--ink2)}
+.opt:disabled{cursor:default;opacity:.85}
+.opt.right{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.opt .num{display:block;font-size:.62rem;font-weight:700;opacity:.5;letter-spacing:1px}
+
+/* ---------- visszajelzés ---------- */
+.fb{margin-top:16px;border-radius:18px;padding:16px;text-align:left;animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fb.ok{background:var(--okbg);border:2px solid #bfe9cf}
+.fb.bad{background:var(--badbg);border:2px solid #f3c9c9}
+.fb .t{font-size:1.15rem;font-weight:800;margin-bottom:6px}
+.fb.ok .t{color:var(--ok)} .fb.bad .t{color:var(--bad)}
+.fb .w{font-size:1.7rem;font-weight:800;letter-spacing:1px;margin-bottom:10px}
+.fb .w b{color:var(--ok);background:#fff;border-radius:8px;padding:0 5px;border:2px solid #bfe9cf}
+.rule{background:#fff;border-radius:14px;padding:12px 14px;border-left:6px solid var(--brand)}
+.rule .b{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  background:var(--bg1);color:var(--brand);padding:3px 9px;border-radius:99px;margin-bottom:6px}
+.rule .rt{font-weight:800;font-size:.98rem;margin-bottom:4px}
+.rule p{margin:0;font-size:.92rem;color:var(--ink2)}
+.rule p b{color:var(--ink)}
+
+/* ---------- eredmény ---------- */
+.big{font-size:3rem;font-weight:800;letter-spacing:-1px}
+.medal{font-size:3rem;line-height:1}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stat{background:var(--bg1);border-radius:16px;padding:12px 14px}
+.stat .l{font-size:.76rem;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.4px}
+.stat .v{font-size:1.3rem;font-weight:800}
+.mistake{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.mistake .mw b{color:var(--ok)}
+.mistake .mw{font-weight:800;font-size:1.05rem}
+.mistake .mw s{color:var(--bad);text-decoration-thickness:2px}
+.mistake .mw b{color:var(--ok)}
+.mistake .mr{font-size:.86rem;color:var(--ink2);margin-top:3px}
+details summary{cursor:pointer;font-weight:700;color:var(--brand);list-style:none}
+details summary::-webkit-details-marker{display:none}
+
+/* ---------- szabályok / szavak ---------- */
+.rulecard{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:#fff}
+.rulecard .b{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  padding:3px 9px;border-radius:99px;margin-bottom:6px;color:#fff}
+.rulecard h3{margin:0 0 6px;font-size:1.05rem}
+.rulecard p{margin:0;color:var(--ink2);font-size:.93rem}
+.rulecard p b{color:var(--ink)}
+.wlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wtag{background:var(--bg1);border-radius:10px;padding:5px 9px;font-size:.85rem;font-weight:600}
+.wtag b{color:var(--brand)}
+select,input[type=search]{border:2px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.95rem;
+  font-family:inherit;background:#fff;color:var(--ink)}
+input[type=search]{min-width:180px;flex:1}
+.histbar{height:8px;border-radius:99px;background:#e8eaf7;overflow:hidden;margin-top:6px}
+.histbar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--teal))}
+.tiny{font-size:.8rem;color:var(--ink2)}
+.hidden{display:none!important}
+.foot{text-align:center;color:var(--ink2);font-size:.8rem;margin-top:18px;line-height:1.6}
+.foot a{color:var(--brand)}
+@media (max-width:520px){
+  .card{padding:14px;border-radius:18px}
+  .opt{min-width:80px;font-size:1.4rem}
+  .nav button{padding:7px 10px;font-size:.8rem}
+}
+@media print{
+  body{background:#fff}
+  .top,.nav,.btn,.opts,.foot,.no-print{display:none!important}
+  .card,.rulecard{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo"><span class="dot">✏️</span> Helyesírás-kvíz</div>
+    <div class="nav" id="nav"></div>
+  </div>
+
+  <!-- ============ KEZDŐKÉPERNYŐ ============ -->
+  <section id="s-home">
+    <div class="hero">
+      <div class="emo">🦉📝</div>
+      <h1>Ly vagy j? Ö vagy ő?</h1>
+      <p>Harmadikos helyesírás-gyakorló időre. Minden válasz után megmutatom a szabályt is!</p>
+    </div>
+
+    <div class="card">
+      <h2 class="sec"><span class="n">1</span> Milyen feladatok legyenek?</h2>
+      <div class="chips" id="topicChips"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="chip small" id="presetAll">🎲 Mind vegyesen</button>
+        <button class="chip small" id="presetLyj">✍️ Csak ly/j</button>
+        <button class="chip small" id="presetVow">🔤 Csak ékezetek</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec"><span class="n">2</span> Hány kérdés legyen?</h2>
+      <div class="chips" id="countChips"></div>
+      <div class="tiny" id="poolInfo" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec"><span class="n">3</span> Időmérő</h2>
+      <div class="chips" id="timerChips"></div>
+      <div class="chips" id="secChips" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="sec"><span class="n">4</span> Extrák</h2>
+      <label class="switch"><input type="checkbox" id="optSound"> 🔊 Hangjelzés (helyes / hibás)</label>
+      <label class="switch"><input type="checkbox" id="optDunno" checked> 🤷 Legyen „Nem tudom” gomb is</label>
+      <label class="switch"><input type="checkbox" id="optRepeat"> 🔁 Ugyanaz a szó ne jöjjön kétszer egymás után</label>
+    </div>
+
+    <button class="btn primary" id="startBtn" style="width:100%;font-size:1.2rem;padding:18px">🚀 Teszt indítása</button>
+
+    <div class="card" id="statsCard" style="margin-top:14px">
+      <h2 class="sec">📊 Eddigi eredményeid</h2>
+      <div id="statsBox"></div>
+    </div>
+  </section>
+
+  <!-- ============ KVÍZ ============ -->
+  <section id="s-quiz" class="hidden">
+    <div class="bar">
+      <span class="qcount" id="qCount">1/10</span>
+      <div class="prog"><i id="progFill"></i></div>
+      <div class="score">
+        <span class="pill g" id="scOk">✓ 0</span>
+        <span class="pill r" id="scBad">✗ 0</span>
+      </div>
+      <div class="timerwrap" id="timerWrap">
+        <span id="tNum">⏱ 10</span>
+        <div class="tbar" id="tBar"><i id="tFill"></i></div>
+      </div>
+    </div>
+
+    <div class="card qcard">
+      <div class="qcat" id="qCat">ly – j</div>
+      <div class="word" id="qWord">he<span class="gap">?</span></div>
+      <div class="hint" id="qHint">Segítség: 📍 ahol valami van</div>
+      <div class="opts" id="qOpts"></div>
+      <div id="qFb"></div>
+    </div>
+
+    <div class="row spread" style="margin-top:4px">
+      <button class="btn ghost small" id="quitBtn">⏹ Kilépés</button>
+      <span class="tiny" id="kbHint">Billentyűzettel: 1, 2, 3 · Enter = tovább</span>
+    </div>
+  </section>
+
+  <!-- ============ EREDMÉNY ============ -->
+  <section id="s-result" class="hidden">
+    <div class="card" style="text-align:center">
+      <div class="medal" id="rMedal">🏅</div>
+      <div class="big" id="rScore">8/10</div>
+      <div id="rPct" style="font-weight:800;color:var(--brand);font-size:1.1rem">80%</div>
+      <div id="rMsg" style="color:var(--ink2);margin-top:6px"></div>
+    </div>
+    <div class="grid2" id="rStats"></div>
+    <div class="card">
+      <h2 class="sec">📝 Ezeket nézd meg még egyszer</h2>
+      <div id="rMistakes"></div>
+    </div>
+    <div class="row" style="margin-top:4px">
+      <button class="btn primary" id="rAgain">🔁 Ugyanez újra</button>
+      <button class="btn ghost" id="rMistakesBtn">❌ Csak a hibásakat</button>
+      <button class="btn ghost" id="rNew">🎲 Új teszt</button>
+    </div>
+  </section>
+
+  <!-- ============ SZABÁLYOK ============ -->
+  <section id="s-rules" class="hidden">
+    <div class="card">
+      <div class="row spread">
+        <h2 class="sec" style="margin:0">📖 Szabályok</h2>
+        <button class="btn ghost small no-print" onclick="window.print()">🖨️ Nyomtatás</button>
+      </div>
+      <div class="sub">A magyar helyesírás szabályai (AkH.) 89. pont a)–c) alapján, gyerekeknek megfogalmazva.</div>
+      <div class="chips no-print" id="ruleTabs" style="margin-bottom:14px"></div>
+      <div id="ruleList"></div>
+    </div>
+  </section>
+
+  <!-- ============ SZAVAK ============ -->
+  <section id="s-words" class="hidden">
+    <div class="card">
+      <div class="row spread">
+        <h2 class="sec" style="margin:0">🔎 Szavak böngészése</h2>
+        <button class="btn ghost small no-print" onclick="window.print()">🖨️ Nyomtatás</button>
+      </div>
+      <div class="sub" id="wCount"></div>
+      <div class="row no-print" style="margin-bottom:12px">
+        <input type="search" id="wSearch" placeholder="Keresés a szavakban…">
+        <select id="wFilter"></select>
+      </div>
+      <div class="wlist" id="wList"></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    Készült harmadikosoknak · 621 szó a szóbankban · Az eredményeid csak a saját gépeden tárolódnak.<br>
+    A szabályok forrása: <em>A magyar helyesírás szabályai</em>, 89. pont (hagyományos írásmód).
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   SZABÁLYOK – 3. osztályos helyesírás-kvíz
+   Forrás: A magyar helyesírás szabályai (AkH.), 89. a)–c)
+   (hagyományos írásmód) + gyakorlati fogódzók.
+   ========================================================= */
+
+const RULES = {
+  /* ---------------- ly / j ---------------- */
+  ly_lyuk: {
+    group: 'ly/j', badge: 'AkH. 89. a)', color: '#7c5cff',
+    title: 'Szó elején csak a „lyuk” család ly-os',
+    text: 'Szó elején mindig <b>j</b>-t írunk (jár, jel, jó). Egyetlen kivétel a <b>lyuk</b> és minden belőle képzett szó: lyukas, lyukban, lyuggat, kulcslyuk.'
+  },
+  ly_egyszotag: {
+    group: 'ly/j', badge: 'AkH. 89. b)', color: '#00a6a6',
+    title: 'Egy szótagú szó végén: ezek ly-osak',
+    text: 'Az egy szótagú szavak végén általában <b>j</b> áll (tej, fej, vaj, baj, haj). Kivétel, mert ly-os: <b>boly, foly(ik), hely, mély, moly, súly, süly, gally</b>.'
+  },
+  ly_tobbsz: {
+    group: 'ly/j', badge: 'AkH. 89. b)', color: '#2f80ed',
+    title: 'Több szótagú szó végén: legtöbbször ly',
+    text: 'A két vagy több szótagú szavak végén a j hangot legtöbbször <b>ly</b>-nal írjuk: bagoly, csekély, fogoly, harkály, kristály, mosoly, osztály. Kivétel: <b>lakáj, papagáj, muszáj</b>.'
+  },
+  j_egyszotag: {
+    group: 'ly/j', badge: 'AkH. 89. b)', color: '#e07a1f',
+    title: 'Egy szótagú szó végén: legtöbbször j',
+    text: 'Az egy szótagú szavak végén a j hangot általában <b>j</b>-vel írjuk: <b>tej, fej, vaj, baj, haj, sóhaj, karaj, olaj, tolvaj, dörej, zörej</b>. Kivétel: boly, foly(ik), hely, mély, moly, súly, süly, gally.'
+  },
+  j_aj_ej: {
+    group: 'ly/j', badge: 'AkH. 89. b)', color: '#f39c12',
+    title: '„-aj” és „-ej” végű szavak: j',
+    text: 'Szó végén az <b>aj</b> és <b>ej</b> hangokat j-vel írjuk: duhaj, karaj, óhaj, olaj, robaj, sóhaj, talaj, tolvaj, zsivaj, dörej, zörej.'
+  },
+  ly_lya_lye: {
+    group: 'ly/j', badge: 'AkH. 89. c)', color: '#9b51e0',
+    title: '„-lya”, „-lye” végű szavak: ly',
+    text: 'Jellegzetes szócsoport: boglya, csigolya, gereblye, hülye, ibolya, korcsolya, pocsolya, skatulya, zsöllye. Kivétel: <b>bója, cserje, héja, perje</b> és <b>kopja, szója, tuja</b>.'
+  },
+  birtokos_j: {
+    group: 'ly/j', badge: 'szóelemzés', color: '#27ae60',
+    title: 'Birtokos személyjel: mindig -ja / -je',
+    text: 'A birtokos személyjel <b>j</b>-vel írandó, akkor is, ha ly-os a szótő: kapu<b>j</b>a, ceruza<b>j</b>a, medvé<b>j</b>e, hegye, súlya, folyója.'
+  },
+  ly_szoto: {
+    group: 'ly/j', badge: 'szócsalád', color: '#16a085',
+    title: 'Ly-os szótő → a származékok is ly-osak',
+    text: 'Ha a szótő ly-os, a toldalékos és képzett alakok is ly-osak: hely → helyes, helytelen, helység; folyik → folyó, folyosó, folytat; műhely → műhelyes.'
+  },
+  j_szoto: {
+    group: 'ly/j', badge: 'szócsalád', color: '#d35400',
+    title: 'J-s szótő → a származékok is j-sek',
+    text: 'Ha a szótő j-s, a származékai is j-sek: tojás → tojáshéj; haj → hajú, hajszál; vaj → vajas; sajt → sajtos; játék → játékszer.'
+  },
+  j_ajt_ejt: {
+    group: 'ly/j', badge: 'igeképző', color: '#c0392b',
+    title: '-ajt / -ejt igeképző: j',
+    text: 'A -ajt, -ejt igeképző mindig j-vel írandó: hajt, hajtogat, hajít, ejt, rejt, felejt, fojt, gyújt, gyűjt, sújt, sejt.'
+  },
+  ly_olyog: {
+    group: 'ly/j', badge: 'igeképző', color: '#8e44ad',
+    title: '-olyog / -elyeg / -ölyög igeképző: ly',
+    text: 'Ezek az igeképzők ly-vel írandók: gomo<b>ly</b>og, ém<b>ely</b>eg, hömp<b>öly</b>ög.'
+  },
+  ly_nevmas: {
+    group: 'ly/j', badge: 'névmások', color: '#34495e',
+    title: 'Névmásokban: ly',
+    text: 'A névmásokban a j hangot ly-nal jelöljük: <b>ily, ilyen, mely, amely, amelyik, mily, milyen, oly, olyan</b>. Kivétel: <b>vajon</b>.'
+  },
+  j_indulat: {
+    group: 'ly/j', badge: 'indulatszók', color: '#e84393',
+    title: 'Indulatszavakban: j',
+    text: 'Az indulatszavakban mindig j van: <b>jaj, hej, ej, jujuj</b>.'
+  },
+  j_b_d_gy: {
+    group: 'ly/j', badge: 'fogódzó', color: '#0984e3',
+    title: 'b, d, gy után: j',
+    text: 'Ha a j hang b, d vagy gy után áll, j-t írunk: bor<b>j</b>ú, la<b>j</b>hár, ha<b>dj</b>árat, a<b>d</b>ja, mon<b>dj</b>a, a<b>dj</b>on, na<b>gyj</b>ából, u<b>jj</b>.'
+  },
+  j_elo: {
+    group: 'ly/j', badge: 'fogódzó', color: '#636e72',
+    title: 'Szó elején: j',
+    text: 'Szó elején a j hangot mindig j-vel írjuk: <b>jár, javít, jel, jég, jó, játék, juhász, jövő</b>. Egyetlen kivétel: a <b>lyuk</b> család.'
+  },
+  j_r_utan: {
+    group: 'ly/j', badge: 'fogódzó', color: '#b8860b',
+    title: 'r után: j',
+    text: 'Az r után következő j hangot j-vel írjuk: fér<b>j</b>, für<b>j</b>, var<b>j</b>ú, sar<b>j</b>ú, te<b>rj</b>ed.'
+  },
+  ly_megjegyzed: {
+    group: 'ly/j', badge: 'megjegyzendő', color: '#57606f',
+    title: 'Ly-os szó – ezt meg kell jegyezni',
+    text: 'Az ly írására nincs pontos szabály, ezért sok szót egyszerűen meg kell tanulni. Írd le háromszor, és jegyezd meg a képét: pulyka, süllyed, gombolyag, kályha.'
+  },
+  j_megjegyzed: {
+    group: 'ly/j', badge: 'megjegyzendő', color: '#7f8c8d',
+    title: 'J-s szó – ezt meg kell jegyezni',
+    text: 'Az ly írására nincs pontos szabály, ezért sok szót egyszerűen meg kell tanulni. Írd le háromszor, és jegyezd meg a képét: papagáj, muszáj, major, majom, bojler, bojt, szója, tuja.'
+  },
+
+  /* ---------------- ö / ő ---------------- */
+  v_oe_hosszu: {
+    group: 'ö–ő', badge: 'ékezet', color: '#00a6a6',
+    title: 'Hosszú ő: két pont + hosszú ékezet',
+    text: 'A hosszú <b>ő</b>-t hosszan ejtjük (ő-ő). Ilyen: őr, őrzi, őz, fő, nő, idő, erdő, tető, elő, költő, szőnyeg, szőr.'
+  },
+  v_oe_rovid: {
+    group: 'ö–ő', badge: 'ékezet', color: '#e07a1f',
+    title: 'Rövid ö: csak két pont',
+    text: 'A rövid <b>ö</b>-t röviden ejtjük. Ilyen: öt, öv, önt, örül, öröm, történet, föld, köszön, öltöny, ördög, örökség.'
+  },
+  v_oe_par: {
+    group: 'ö–ő', badge: '⚠ összetéveszthető', color: '#c0392b',
+    title: 'Hasonló szavak – más betűvel!',
+    text: 'Ezeket párokban érdemes megtanulni: <b>tör</b> (eltörik) – <b>tőr</b> (kés) · <b>bor</b> (ital, rövid o) – <b>bőr</b> (a testünk, hosszú ő) · <b>kor</b> (életkor, rövid o) – <b>kőr</b> (kártya, hosszú ő).'
+  },
+
+  /* ---------------- ü / ű ---------------- */
+  v_ue_hosszu: {
+    group: 'ü–ű', badge: 'ékezet', color: '#00a6a6',
+    title: 'Hosszú ű: két pont + hosszú ékezet',
+    text: 'A hosszú <b>ű</b>-t hosszan ejtjük (ű-ű). Ilyen: tűz, fű, hűt, űz, űr, mű, gyűrű, nyűg, szűk, fűrész, műsor.'
+  },
+  v_ue_rovid: {
+    group: 'ü–ű', badge: 'ékezet', color: '#e07a1f',
+    title: 'Rövid ü: csak két pont',
+    text: 'A rövid <b>ü</b>-t röviden ejtjük. Ilyen: ül, üt, üres, üveg, üzen, ünnep, fül, füge, fürdik, küld, szüret, szünet.'
+  },
+  v_ue_par: {
+    group: 'ü–ű', badge: '⚠ összetéveszthető', color: '#c0392b',
+    title: 'Hasonló szavak – más betűvel!',
+    text: '<b>tűz</b> (láng, hosszú ű) – de <b>tüz</b>ér, <b>tüz</b>ifa (rövid ü!) · <b>fű</b> (gyep, hosszú ű) – <b>fül</b> (rövid ü) · <b>űz</b> (kerget) – <b>üz</b>em. Figyeld, melyik értelmes szó!'
+  },
+
+  /* ---------------- u / ú ---------------- */
+  v_u_hosszu: {
+    group: 'u–ú', badge: 'ékezet', color: '#00a6a6',
+    title: 'Hosszú ú: ékezet a tetején',
+    text: 'A hosszú <b>ú</b>-t hosszan ejtjük (ú-ú). Ilyen: út, új, úszik, úr, húz, hús, kút, túró, újság, úszó, húsvét.'
+  },
+  v_u_rovid: {
+    group: 'u–ú', badge: 'ékezet', color: '#e07a1f',
+    title: 'Rövid u: ékezet nélkül',
+    text: 'A rövid <b>u</b>-t röviden ejtjük. Ilyen: ujj, utca, utazik, kutya, hullik, huzal, huszadik, szundi, uzsonna, uszoda, kulcs.'
+  },
+  v_u_par: {
+    group: 'u–ú', badge: '⚠ összetéveszthető', color: '#c0392b',
+    title: 'Hasonló szavak – más betűvel!',
+    text: '<b>húz</b> (vonszol, hosszú ú) – <b>huz</b>at (rövid u) · <b>kút</b> (víz, hosszú ú) – <b>kutya</b> (rövid u) · <b>új</b> (nem régi) – <b>ujj</b>. Hallgasd meg, hosszú-e a hang!'
+  },
+
+  /* ---------------- általános ---------------- */
+  tip_altalanos: {
+    group: 'tippek', badge: 'tipp', color: '#16a085',
+    title: 'Mit tegyél, ha nem vagy biztos benne?',
+    text: '1) Mondd ki hangosan, lassan – hallatszik, hosszú vagy rövid-e a magánhangzó. 2) Gondolj a szó családjára (tűz → tűzhely, de tüzér!). 3) Írd le háromszor, így megjegyzed a képét. 4) Kérdezd meg a tanítót vagy nézd meg a szótárban.'
+  }
+};
+
+/* =========================================================
+   LY / J SZÓBANK
+   [ szó, helyes válasz, segítség, szabály-azonosító ]
+   A hiányzó betűt az oldal maga jelöli ki a szóból.
+   A segítség szándékosan NEM tartalmazza a keresett betűt.
+   ========================================================= */
+const LYJ = [
+  ['hely','ly','📍 ahol valami van','ly_egyszotag'],
+  ['helyes','ly','✅ jól megcsinált','ly_szoto'],
+  ['helytelen','ly','❌ nem jó, hibás','ly_szoto'],
+  ['helység','ly','🏘️ falu, város','ly_szoto'],
+  ['mély','ly','🌊 messze van a víz alja','ly_egyszotag'],
+  ['mélység','ly','📏 a víz fenekéig mért távolság','ly_szoto'],
+  ['mélyen','ly','⬇️ messze lefelé','ly_egyszotag'],
+  ['súly','ly','⚖️ mennyit nyom valami','ly_egyszotag'],
+  ['súlyos','ly','⚖️ nagyon nehéz','ly_szoto'],
+  ['moly','ly','🐛 a ruhát megrágó lepke','ly_egyszotag'],
+  ['boly','ly','🐜 ahol a hangyák laknak','ly_egyszotag'],
+  ['hangyaboly','ly','🐜 ahol a hangyák nyüzsögnek','ly_egyszotag'],
+  ['gally','ly','🌿 letört faág','ly_egyszotag'],
+  ['folyik','ly','💧 mozog a víz','ly_egyszotag'],
+  ['folyó','ly','🌊 nagy, hosszan kanyargó víz','ly_szoto'],
+  ['folyam','ly','🌊 nagy, hosszan kanyargó víz','ly_szoto'],
+  ['folyosó','ly','🚪 hosszú, ajtós rész az iskolában','ly_szoto'],
+  ['folydogál','ly','💧 a patak lassan halad','ly_szoto'],
+  ['folyton','ly','🔁 mindig, megszakítás nélkül','ly_szoto'],
+  ['folytat','ly','▶️ tovább csinálja','ly_szoto'],
+  ['folyadék','ly','💧 víz, tej, üdítő','ly_szoto'],
+  ['csermely','ly','💦 kis patak az erdőben','ly_tobbsz'],
+  ['osztály','ly','👥 az iskolai csoport','ly_tobbsz'],
+  ['osztályos','ly','👥 harmadikos tanuló','ly_tobbsz'],
+  ['osztályterem','ly','🏫 ahol a csoport tanul','ly_tobbsz'],
+  ['király','ly','👑 korona van a fején','ly_tobbsz'],
+  ['királyfi','ly','👑 trónörökös fiú a mesében','ly_tobbsz'],
+  ['királylány','ly','👰 hercegnő a mesében','ly_tobbsz'],
+  ['királyság','ly','🏰 koronás uralkodó országa','ly_tobbsz'],
+  ['kristály','ly','💎 csillogó kő','ly_tobbsz'],
+  ['mosoly','ly','🙂 vidám arc','ly_tobbsz'],
+  ['mosolyog','ly','🙂 vidáman néz','ly_tobbsz'],
+  ['harkály','ly','🐦 fekete-fehér, kopácsoló madár','ly_tobbsz'],
+  ['bagoly','ly','🦉 éjjel repülő, nagy szemű madár','ly_tobbsz'],
+  ['csekély','ly','🤏 nagyon kevés','ly_tobbsz'],
+  ['pehely','ly','🪶 kicsi, könnyű toll','ly_tobbsz'],
+  ['tavaly','ly','📅 a múlt évben','ly_tobbsz'],
+  ['zsindely','ly','🏠 tetőfedő lap','ly_tobbsz'],
+  ['akadály','ly','🚧 ami útban van','ly_tobbsz'],
+  ['akadályoz','ly','🚧 nem engedi tovább','ly_tobbsz'],
+  ['tartály','ly','🛢️ nagy edény a benzinnek','ly_tobbsz'],
+  ['esély','ly','🎲 lehetősége van rá','ly_tobbsz'],
+  ['rejtély','ly','🕵️ titok, amit meg kell fejteni','ly_tobbsz'],
+  ['rejtélyes','ly','🕵️ titokzatos','ly_tobbsz'],
+  ['veszély','ly','⚠️ ami bajt okozhat','ly_tobbsz'],
+  ['veszélyes','ly','⚠️ vigyázni kell vele','ly_tobbsz'],
+  ['szabály','ly','📏 amit be kell tartani','ly_tobbsz'],
+  ['szabályos','ly','📏 rendben, előírás szerint','ly_tobbsz'],
+  ['személy','ly','🧍 ember, aki itt van','ly_tobbsz'],
+  ['személyes','ly','🧍 a saját maga dolga','ly_tobbsz'],
+  ['ünnepély','ly','🎉 nagy ünnepi műsor','ly_tobbsz'],
+  ['tekintély','ly','👀 nagy tisztelet, elismerés','ly_tobbsz'],
+  ['műhely','ly','🔧 ahol kézzel dolgoznak','ly_tobbsz'],
+  ['erkély','ly','🏠 kint a ház fala előtt','ly_tobbsz'],
+  ['homály','ly','🌆 szürkület, nem világos','ly_tobbsz'],
+  ['bivaly','ly','🐃 nagy szarvú állat','ly_tobbsz'],
+  ['karvaly','ly','🦅 kis ragadozó madár','ly_tobbsz'],
+  ['sólyom','ly','🦅 nagyon gyors madár','ly_tobbsz'],
+  ['pulyka','ly','🦃 nagy szárnyas állat','ly_megjegyzed'],
+  ['süllyed','ly','⬇️ lefelé megy a hajó','ly_megjegyzed'],
+  ['gombolyag','ly','🧶 feltekert fonal','ly_megjegyzed'],
+  ['gombolyít','ly','🧶 fonalat feltekercsel','ly_megjegyzed'],
+  ['kályha','ly','🔥 a szobában melegít','ly_megjegyzed'],
+  ['zsöllye','ly','🪑 kárpitozott szék','ly_lya_lye'],
+  ['gomolyog','ly','💨 lassan mozog a füst','ly_olyog'],
+  ['hempölyög','ly','🐕 a fűben hempergőzik','ly_olyog'],
+  ['émelyeg','ly','🤢 rosszul van a gyomra','ly_olyog'],
+  ['lyuk','ly','🕳️ nyílás valamin','ly_lyuk'],
+  ['lyukas','ly','🧦 átment rajta valami hegyes','ly_lyuk'],
+  ['lyuggat','ly','🔨 sok kis nyílást készít','ly_lyuk'],
+  ['lyukaszt','ly','📎 a papíron kis nyílást szúr','ly_lyuk'],
+  ['kulcslyuk','ly','🔑 ide megy be a kulcs','ly_lyuk'],
+  ['pálya','ly','⚽ ahol sportolunk','ly_lya_lye'],
+  ['pólya','ly','🩹 ragasztós kötszer','ly_lya_lye'],
+  ['datolya','ly','🌴 édes, barna gyümölcs','ly_lya_lye'],
+  ['fáklya','ly','🔥 világító rúd','ly_lya_lye'],
+  ['pocsolya','ly','🌧️ kis tócsa eső után','ly_lya_lye'],
+  ['gólya','ly','🐦 fehér, hosszú csőrű madár','ly_lya_lye'],
+  ['ibolya','ly','🌸 lila tavaszi virág','ly_lya_lye'],
+  ['gereblye','ly','🍂 vasfogú kerti szerszám','ly_lya_lye'],
+  ['korcsolya','ly','⛸️ pengés cipő a jégre','ly_lya_lye'],
+  ['skatulya','ly','📦 kis doboz','ly_lya_lye'],
+  ['nyavalya','ly','🤒 nyűg, betegség','ly_lya_lye'],
+  ['hülye','ly','🤪 butácska','ly_lya_lye'],
+  ['csigolya','ly','🦴 a gerinc csontja','ly_lya_lye'],
+  ['boglya','ly','🌾 nagy szénarakás','ly_lya_lye'],
+  ['máglya','ly','🔥 nagy farakás, ami ég','ly_lya_lye'],
+  ['derelye','ly','🥟 töltött tészta','ly_lya_lye'],
+  ['gálya','ly','🚣 régi, evezős hajó','ly_lya_lye'],
+  ['mulya','ly','😴 lomha, lusta','ly_lya_lye'],
+  ['furulya','ly','🎵 fúvós hangszer','ly_lya_lye'],
+  ['ilyen','ly','👉 mint ez itt','ly_nevmas'],
+  ['olyan','ly','👉 mint az ott','ly_nevmas'],
+  ['milyen','ly','❓ hogy néz ki?','ly_nevmas'],
+  ['amelyik','ly','👉 az a bizonyos','ly_nevmas'],
+  ['akármilyen','ly','🤷 akárhogy is van','ly_nevmas'],
+  ['semilyen','ly','🚫 egyáltalán nem','ly_nevmas'],
+  ['ilyenkor','ly','⏰ ebben az időben','ly_nevmas'],
+  ['valamilyen','ly','🤔 nem tudni pontosan','ly_nevmas'],
+
+  ['jég','j','🧊 fagyott víz','j_elo'],
+  ['jégkrém','j','🍦 fagylalt','j_elo'],
+  ['jégeső','j','🌨️ kemény, hideg csapadék','j_elo'],
+  ['jegesmedve','j','🐻‍❄️ fehér medve','j_elo'],
+  ['jegyzet','j','📝 felírt gondolat','j_elo'],
+  ['jegyez','j','📝 papírra veti, amit hallott','j_elo'],
+  ['jár','j','🚶 lépéseket tesz','j_elo'],
+  ['járda','j','🚶 ahol gyalog megyünk','j_elo'],
+  ['járókelő','j','🚶 az utcán megy','j_elo'],
+  ['javít','j','🔧 rendbe hoz','j_elo'],
+  ['javítás','j','🔧 rendbehozás','j_szoto'],
+  ['jel','j','📍 mutat valamit','j_elo'],
+  ['jelez','j','🚨 figyelmeztet','j_elo'],
+  ['jelzőlámpa','j','🚦 piros, sárga, zöld','j_elo'],
+  ['jegenye','j','🌳 magas, karcsú fa','j_elo'],
+  ['jó','j','😊 nem rossz','j_elo'],
+  ['jóságos','j','😇 kedves, segítőkész','j_szoto'],
+  ['jótékony','j','🤲 másokon segít','j_szoto'],
+  ['játék','j','🧸 baba, autó, társas','j_elo'],
+  ['játszik','j','🧩 szórakozik a babákkal','j_elo'],
+  ['játszótér','j','🛝 hinta, csúszda','j_elo'],
+  ['jövő','j','⏩ ami még nem történt meg','j_elo'],
+  ['jövőre','j','📅 a következő évben','j_elo'],
+  ['juhász','j','🐑 a birkákat tereli','j_elo'],
+  ['juh','j','🐑 bégető állat','j_elo'],
+  ['juhtúró','j','🧀 sós, fehér, morzsás','j_szoto'],
+  ['joghurt','j','🥛 sűrű, savanykás, gyümölccsel finom','j_elo'],
+  ['jutalom','j','🎁 amit kiérdemelsz','j_elo'],
+  ['jutalmaz','j','🎁 dicséretet és csomagot ad','j_elo'],
+  ['jövedelem','j','💰 fizetés','j_elo'],
+  ['jövevény','j','🚪 aki most érkezett','j_elo'],
+  ['tojás','j','🥚 reggelire, sárga a közepe','j_megjegyzed'],
+  ['tojáshéj','j','🥚 kemény burka, összetörik','j_szoto'],
+  ['tojásos','j','🍳 ezzel készült étel','j_szoto'],
+  ['tej','j','🥛 fehér ital','j_egyszotag'],
+  ['tejeskávé','j','☕ reggeli, meleg ital','j_szoto'],
+  ['tejföl','j','🥛 sűrű, savanykás, fehér','j_egyszotag'],
+  ['vaj','j','🧈 sárga, zsíros, reggelire','j_egyszotag'],
+  ['vajas','j','🧈 zsíros reggeli kenyér','j_szoto'],
+  ['vajon','j','🤔 talán? (a névmások kivétele!)','ly_nevmas'],
+  ['sajt','j','🧀 szendvicsbe tesszük','j_megjegyzed'],
+  ['sajtos','j','🧀 ezzel töltött tészta','j_szoto'],
+  ['sajtó','j','📰 napilapok, hírek','j_szoto'],
+  ['sajnos','j','😔 szomorúan','j_szoto'],
+  ['sajnál','j','😔 nagyon szomorú miatta','j_megjegyzed'],
+  ['saját','j','✋ a magáé','j_megjegyzed'],
+  ['baj','j','😟 gond, probléma','j_egyszotag'],
+  ['bajusz','j','🥸 arcszőr','j_megjegyzed'],
+  ['fejsze','j','🪓 favágó szerszám','j_szoto'],
+  ['fej','j','🧠 a testünk felső része','j_egyszotag'],
+  ['feje','j','🧠 gondolkodunk vele, valakié','birtokos_j'],
+  ['haj','j','💇 hosszú, vágatni kell','j_egyszotag'],
+  ['haja','j','💇 hosszú, valakié','birtokos_j'],
+  ['hajlít','j','🙇 előre billen','j_ajt_ejt'],
+  ['hajt','j','🚗 vezeti az autót','j_ajt_ejt'],
+  ['hajtogat','j','📄 a papírt összeilleszti','j_ajt_ejt'],
+  ['hajít','j','🎯 eldob','j_ajt_ejt'],
+  ['hajszál','j','💇 egyetlen hosszú szál','j_szoto'],
+  ['hajnal','j','🌅 kora reggel','j_elo'],
+  ['rejt','j','🙈 eldug','j_ajt_ejt'],
+  ['rejteget','j','🎁 titokban tart','j_ajt_ejt'],
+  ['felejt','j','🧠 nem emlékszik rá','j_ajt_ejt'],
+  ['elejt','j','🤲 leesik a kezéből','j_ajt_ejt'],
+  ['sújt','j','⚡ a villám lecsap','j_ajt_ejt'],
+  ['sújtás','j','🧵 hímzés a ruhán','j_ajt_ejt'],
+  ['gyújt','j','🔥 lángra lobbant','j_ajt_ejt'],
+  ['gyűjt','j','🧺 egy rakásra tesz','j_ajt_ejt'],
+  ['gyűjtöget','j','🧺 sok mindent összehord','j_ajt_ejt'],
+  ['gyújtó','j','🔥 ezzel lobban a láng','j_ajt_ejt'],
+  ['sejt','j','🔮 gyanakszik, hogy így lesz','j_ajt_ejt'],
+  ['olaj','j','🛢️ zsíros, sűrű anyag','j_aj_ej'],
+  ['tolvaj','j','🦹 lop','j_aj_ej'],
+  ['talaj','j','🌱 a föld felszíne','j_aj_ej'],
+  ['zsivaj','j','🔊 nagy lárma','j_aj_ej'],
+  ['zsivajog','j','🔊 lármáz','j_aj_ej'],
+  ['dörej','j','💥 hangos dörgés','j_aj_ej'],
+  ['zörej','j','🔊 zörgő hang','j_aj_ej'],
+  ['sóhaj','j','😮‍💨 nagy levegővétel','j_aj_ej'],
+  ['sóhajt','j','😮‍💨 nagy levegőt vesz','j_aj_ej'],
+  ['robaj','j','💥 nagyon hangos dörgés','j_aj_ej'],
+  ['duhaj','j','🐗 vad, féktelen','j_aj_ej'],
+  ['karaj','j','🥩 hússzelet','j_aj_ej'],
+  ['karéj','j','🍞 vastag kenyérszelet','j_aj_ej'],
+  ['taréj','j','🐓 a kakas piros dísze','j_aj_ej'],
+  ['óhaj','j','💢 kívánság','j_aj_ej'],
+  ['papagáj','j','🦜 színes, beszélő madár','j_megjegyzed'],
+  ['muszáj','j','❗ kötelező','j_megjegyzed'],
+  ['lakáj','j','🤵 inas, szolga','j_megjegyzed'],
+  ['ujj','j','✋ a kezünkön öt van','j_b_d_gy'],
+  ['ujja','j','✋ a kéz végén','birtokos_j'],
+  ['lábujj','j','🦶 a lábunkon tíz van','j_b_d_gy'],
+  ['nagyujj','j','👍 a legerősebb','j_b_d_gy'],
+  ['mutatóujj','j','👉 ezzel mutatunk','j_b_d_gy'],
+  ['gyűrűujj','j','💍 ide kerül a gyűrű','j_b_d_gy'],
+  ['ujjong','j','🎉 hangosan örül','j_b_d_gy'],
+  ['borjú','j','🐄 a tehén kicsinye','j_b_d_gy'],
+  ['lajhár','j','🦥 nagyon lassú állat','j_b_d_gy'],
+  ['nagyjából','j','📏 körülbelül','j_b_d_gy'],
+  ['hadjárat','j','🎖️ katonai menet','j_b_d_gy'],
+  ['adja','j','✋ átad valamit','j_b_d_gy'],
+  ['mondja','j','🗣️ szól, mond valamit','j_b_d_gy'],
+  ['adjon','j','🤲 átad valamit','j_b_d_gy'],
+  ['varjú','j','🐦‍⬛ fekete madár','j_r_utan'],
+  ['fürj','j','🐦 kis barna madár','j_r_utan'],
+  ['férj','j','👨 házastárs','j_r_utan'],
+  ['pajor','j','🐛 nagy, fehér lárva a földben','j_r_utan'],
+  ['sarjú','j','🌱 friss növényrész','j_r_utan'],
+  ['terjed','j','📈 egyre nagyobb lesz','j_r_utan'],
+  ['kapuja','j','🚪 birtokos alak','birtokos_j'],
+  ['kapujai','j','🚪 több kapu, birtokos alak','birtokos_j'],
+  ['ceruzája','j','✏️ birtokos alak','birtokos_j'],
+  ['kertje','j','🌷 birtokos alak','birtokos_j'],
+  ['iskolája','j','🏫 birtokos alak','birtokos_j'],
+  ['babája','j','🧸 birtokos alak','birtokos_j'],
+  ['macskája','j','🐱 birtokos alak','birtokos_j'],
+  ['táskája','j','🎒 birtokos alak','birtokos_j'],
+  ['medvéje','j','🐻 birtokos alak','birtokos_j'],
+  ['szája','j','👄 birtokos alak','birtokos_j'],
+  ['zsebkendője','j','🤧 birtokos alak','birtokos_j'],
+  ['játéka','j','🧸 birtokos alak','birtokos_j'],
+  ['ruhája','j','👗 birtokos alak','birtokos_j'],
+  ['cipője','j','👟 birtokos alak','birtokos_j'],
+  ['barátja','j','🤝 birtokos alak','birtokos_j'],
+  ['labdája','j','⚽ birtokos alak','birtokos_j'],
+  ['biciklije','j','🚲 birtokos alak','birtokos_j'],
+  ['hegedűje','j','🎻 birtokos alak','birtokos_j'],
+  ['fésűje','j','🪮 birtokos alak','birtokos_j'],
+  ['órája','j','⌚ birtokos alak','birtokos_j'],
+  ['tolltartója','j','✏️ birtokos alak','birtokos_j'],
+  ['szívja','j','🥤 szívószállal issza','birtokos_j'],
+  ['fújja','j','💨 a szél erősen teszi','birtokos_j'],
+  ['szabja','j','✂️ méretre igazít','birtokos_j'],
+  ['várja','j','⏳ a buszra vár','birtokos_j'],
+  ['hívja','j','📞 telefonál neki','birtokos_j'],
+  ['tanítja','j','👩‍🏫 a tanító magyaráz','birtokos_j'],
+  ['jaj','j','😖 felkiáltás, ha valami nagyon rossz','j_indulat'],
+  ['hej','j','🎶 vidám kiáltás a dalban','j_indulat'],
+  ['ej','j','🤨 csodálkozó kiáltás','j_indulat'],
+  ['jujuj','j','😖 felkiáltás, ha valami nagyon rossz','j_indulat'],
+  ['major','j','🚜 gazdasági épület','j_megjegyzed'],
+  ['majom','j','🐒 mászó, okos állat','j_megjegyzed'],
+  ['majd','j','⏰ később','j_megjegyzed'],
+  ['pajtás','j','🤝 kedves barát','j_megjegyzed'],
+  ['pajta','j','🏚️ szénát tárolnak benne','j_megjegyzed'],
+  ['bojler','j','🚰 melegíti a vizet','j_megjegyzed'],
+  ['bojt','j','🧵 zsinórdísz a sapkán','j_megjegyzed'],
+  ['bojtos','j','🧵 zsinórdíszes sapka','j_megjegyzed'],
+  ['bojtár','j','🐄 birkákat terel','j_megjegyzed'],
+  ['szója','j','🌱 zöld babféle','j_megjegyzed'],
+  ['tuja','j','🌲 örökzöld növény','j_megjegyzed'],
+  ['kopja','j','🗡️ hosszú lándzsa','j_megjegyzed'],
+  ['cserje','j','🌳 kis bokor','j_megjegyzed'],
+  ['bója','j','⚓ piros gömb a vízen','j_megjegyzed'],
+  ['héja','j','🦅 ragadozó madár','j_megjegyzed'],
+  ['perje','j','🌾 fűféle','j_megjegyzed'],
+  ['ijed','j','😨 hirtelen fél','j_megjegyzed'],
+  ['ijedség','j','😨 nagy félelem','j_megjegyzed'],
+  ['ijeszt','j','👻 félelmet kelt','j_megjegyzed'],
+  ['madárijesztő','j','🌾 bábu a kertben','j_megjegyzed']
+];
+
+/* =========================================================
+   MAGÁNHANGZÓ SZÓBANK – ö–ő, ü–ű, u–ú
+   [ szó, helyes válasz, segítség, szabály-azonosító ]
+   A segítség szándékosan NEM tartalmazza a pár egyik betűjét sem.
+   ========================================================= */
+
+/* ------------------ ö / ő ------------------ */
+const OE = [
+  ['tőr','ő','🗡️ éles, hegyes kés','v_oe_par'],
+  ['tör','ö','🔨 nem bírja, kettémegy','v_oe_par'],
+  ['bőr','ő','🧍 a testünket borítja','v_oe_par'],
+  ['kőr','ő','🃏 piros kártya','v_oe_par'],
+  ['őr','ő','💂 vigyáz a kapura','v_oe_hosszu'],
+  ['fő','ő','👨‍🍳 a konyhában dolgozik','v_oe_hosszu'],
+  ['főz','ő','👨‍🍳 levest készít','v_oe_hosszu'],
+  ['nő','ő','👩 anya vagy néni','v_oe_hosszu'],
+  ['öt','ö','5️⃣ szám','v_oe_rovid'],
+  ['ötödik','ö','5️⃣ sorrendben','v_oe_rovid'],
+  ['önt','ö','💧 vizet ad a virágnak','v_oe_rovid'],
+  ['öv','ö','🥋 fekete, derekán van','v_oe_rovid'],
+  ['öröm','ö','😄 nagy boldogság','v_oe_rovid'],
+  ['örül','ö','😄 boldog','v_oe_rovid'],
+  ['őrült','ő','🤪 bolondos','v_oe_hosszu'],
+  ['ördög','ö','😈 piros, szarvas','v_oe_rovid'],
+  ['öltöny','ö','🧥 ünnepi ruha férfiaknak','v_oe_rovid'],
+  ['öltözik','ö','👗 ruhát vesz fel','v_oe_rovid'],
+  ['öltöző','ö','🚪 itt veszik át a ruhát','v_oe_rovid'],
+  ['ölel','ö','🤗 karjaiba vesz','v_oe_rovid'],
+  ['ölelés','ö','🤗 karjaiba veszi a másikat','v_oe_rovid'],
+  ['örvény','ö','🌀 forog a víz','v_oe_rovid'],
+  ['önkéntes','ö','🤲 ingyen segít','v_oe_rovid'],
+  ['önzetlen','ö','🤲 nem magára gondol','v_oe_rovid'],
+  ['összefoglaló','ö','📝 a lényeg néhány sorban','v_oe_rovid'],
+  ['összegzés','ö','📝 a lényeg néhány sorban','v_oe_rovid'],
+  ['összehasonlít','ö','⚖️ méri, melyik a nagyobb','v_oe_rovid'],
+  ['összeütközés','ö','💥 két autó egymásnak megy','v_oe_rovid'],
+  ['összeütközik','ö','💥 két autó egymásnak megy','v_oe_rovid'],
+  ['összekötés','ö','🧩 kapcsolatba hozás','v_oe_rovid'],
+  ['összehajtás','ö','📄 kettéhajtja a papírt','v_oe_rovid'],
+  ['összefonás','ö','🧺 fonalakat egybefon','v_oe_rovid'],
+  ['összeszed','ö','🧺 egy rakásra tesz','v_oe_rovid'],
+  ['összehúzódik','ö','🧵 kisebb lesz','v_oe_rovid'],
+  ['összefonódik','ö','🧵 egybefonódik','v_oe_rovid'],
+  ['öntöző','ö','🚿 vizet ad a virágnak','v_oe_rovid'],
+  ['öntözőkanna','ö','🚿 virágot locsol vele','v_oe_rovid'],
+  ['öntöde','ö','🏭 fémet készít formába','v_oe_rovid'],
+  ['őszi','ő','🍂 hulló levelek ideje','v_oe_hosszu'],
+  ['ősz','ő','🍂 sárguló levelek ideje','v_oe_hosszu'],
+  ['őrzi','ő','🐕 vigyáz a házra','v_oe_hosszu'],
+  ['őrület','ő','😵 nagy bolondság','v_oe_hosszu'],
+  ['őrjárat','ő','💂 sétál és figyel','v_oe_hosszu'],
+  ['örökség','ö','🏰 amit az unoka kap','v_oe_rovid'],
+  ['örököl','ö','📜 megkapja a nagyszülei vagyonát','v_oe_rovid'],
+  ['örömhír','ö','📰 jó hír','v_oe_rovid'],
+  ['örömkönny','ö','😢 boldog sírás','v_oe_rovid'],
+  ['költő','ő','📜 verseket ír','v_oe_hosszu'],
+  ['költözik','ö','📦 új lakásba megy','v_oe_rovid'],
+  ['köszönet','ö','🙏 hálásan szól','v_oe_rovid'],
+  ['köszön','ö','🙏 hálásan szól','v_oe_rovid'],
+  ['köszönt','ö','🎉 ünnepi beszédet mond','v_oe_rovid'],
+  ['földrengés','ö','🌍 remeg a talaj','v_oe_rovid'],
+  ['földgömb','ö','🌍 kerek térkép','v_oe_rovid'],
+  ['földszint','ö','🏠 az alsó szint','v_oe_rovid'],
+  ['tölcsér','ö','🍦 fagylaltban','v_oe_rovid'],
+  ['szörny','ö','👹 nagy, félelmetes lény','v_oe_rovid'],
+  ['szörnyű','ö','👹 nagyon rossz','v_oe_rovid'],
+  ['szöveg','ö','📄 amit olvasol','v_oe_rovid'],
+  ['szőnyeg','ő','🧶 a padlón van','v_oe_hosszu'],
+  ['sző','ő','🧵 fonalból készít anyagot','v_oe_hosszu'],
+  ['szőr','ő','🐕 a kutyát borítja','v_oe_hosszu'],
+  ['szőrme','ő','🧥 prémes bunda','v_oe_hosszu'],
+  ['szőrös','ő','🐕 bundás','v_oe_hosszu'],
+  ['szösz','ö','🧶 kicsi szál','v_oe_rovid'],
+  ['török','ö','🇹🇷 Ankarából való','v_oe_rovid'],
+  ['törzs','ö','🌳 a fa teste','v_oe_rovid'],
+  ['törékeny','ö','🍽️ hamar ripityomra megy','v_oe_rovid'],
+  ['töröl','ö','🧽 letisztít','v_oe_rovid'],
+  ['erdő','ő','🌲 sok fa együtt','v_oe_hosszu'],
+  ['tető','ő','🏠 a ház teteje','v_oe_hosszu'],
+  ['tetőtér','ő','🏠 a padláson lakik','v_oe_hosszu'],
+  ['idő','ő','⏰ az óra mutatja','v_oe_hosszu'],
+  ['időjárás','ő','🌦️ napfény, csapadék, szél','v_oe_hosszu'],
+  ['időnként','ő','⏰ néha','v_oe_hosszu'],
+  ['elő','ő','🎭 színész','v_oe_hosszu'],
+  ['előadás','ő','🎭 színpadi műsor','v_oe_hosszu'],
+  ['előbb','ő','⏩ hamarabb','v_oe_hosszu'],
+  ['előre','ő','⏩ arra, amerre a nyíl mutat','v_oe_hosszu'],
+  ['előszoba','ő','🚪 a lakás eleje','v_oe_hosszu'],
+  ['előkészület','ő','🎬 készül a műsorra','v_oe_hosszu'],
+  ['hő','ő','🔥 meleg','v_oe_hosszu'],
+  ['hőmérő','ő','🌡️ méri a meleget','v_oe_hosszu'],
+  ['hős','ő','🦸 bátor ember','v_oe_hosszu'],
+  ['bőrönd','ő','🧳 utazáskor visszük','v_oe_hosszu'],
+  ['őz','ő','🦌 kis szarvas','v_oe_hosszu'],
+  ['őzike','ő','🦌 kis szarvas, a réten','v_oe_hosszu'],
+  ['ütődik','ő','💥 nekimennek','v_oe_hosszu'],
+  ['ütközik','ö','💥 egymásnak megy','v_oe_rovid'],
+  ['örvényes','ö','🌀 forog a víz','v_oe_rovid'],
+  ['örvénylik','ö','🌀 forog','v_oe_rovid'],
+  ['összecsomagolás','ö','🎁 becsomagolja','v_oe_rovid']
+];
+
+/* ------------------ ü / ű ------------------ */
+const UE = [
+  ['tűz','ű','🔥 láng','v_ue_par'],
+  ['tüzér','ü','🔫 ágyús katona','v_ue_par'],
+  ['tüzifa','ü','🪵 a kályhába való fa','v_ue_par'],
+  ['fű','ű','🌱 zöld gyep','v_ue_par'],
+  ['fűz','ű','🌳 a vízparton nő, hosszú ága leér a vízre','v_ue_hosszu'],
+  ['füzes','ü','🌳 sok ilyen fa egy helyen','v_ue_rovid'],
+  ['fül','ü','👂 hallasz vele','v_ue_rovid'],
+  ['füle','ü','👂 a fej oldalán van','v_ue_rovid'],
+  ['füles','ü','🧢 sapka, aminek két oldala van','v_ue_rovid'],
+  ['fülesbagoly','ü','🦉 éjjeli madár, két tollacskája áll','v_ue_rovid'],
+  ['füge','ü','🍈 édes, lila, magos','v_ue_rovid'],
+  ['fürt','ü','🍇 szőlő egy ágban','v_ue_rovid'],
+  ['fütyül','ü','😙 sípol','v_ue_rovid'],
+  ['fütty','ü','😙 sípszó','v_ue_rovid'],
+  ['füttyent','ü','😙 egyet sípol','v_ue_rovid'],
+  ['füst','ü','💨 a kéményből jön','v_ue_rovid'],
+  ['füstöl','ü','💨 a kéményből jön','v_ue_rovid'],
+  ['fürdik','ü','🛁 a kádban mosakszik','v_ue_rovid'],
+  ['fürdő','ü','🛁 ahol mosakodsz','v_ue_rovid'],
+  ['fürdőruha','ü','👙 a medencéhez való ruha','v_ue_rovid'],
+  ['fürge','ü','⚡ gyors','v_ue_rovid'],
+  ['fürkész','ü','🔍 figyel','v_ue_rovid'],
+  ['fülemile','ü','🐦 énekes madár','v_ue_rovid'],
+  ['fülemüle','ü','🐦 énekes madár','v_ue_rovid'],
+  ['fűt','ű','🔥 meleget csinál','v_ue_hosszu'],
+  ['fűtő','ű','🔥 meleget ad','v_ue_hosszu'],
+  ['fűtés','ű','🔥 meleget ad','v_ue_hosszu'],
+  ['fűtőtest','ű','🔥 radiátor','v_ue_hosszu'],
+  ['fűnyíró','ű','🌱 a gyepet vágja','v_ue_hosszu'],
+  ['fűszál','ű','🌱 egy szál a gyepen','v_ue_hosszu'],
+  ['hűt','ű','❄️ hidegre tesz','v_ue_hosszu'],
+  ['hűtő','ű','🧊 hidegen tartja az ételt','v_ue_hosszu'],
+  ['hűtőszekrény','ű','🧊 a konyhában hidegen tart','v_ue_hosszu'],
+  ['hűvös','ű','🌬️ kicsit hideg','v_ue_hosszu'],
+  ['hűséges','ű','🐕 mindig visszatér a gazdához','v_ue_hosszu'],
+  ['hűl','ű','❄️ hidegre válik','v_ue_hosszu'],
+  ['ünnep','ü','🎉 nagy, jeles nap','v_ue_rovid'],
+  ['ünnepel','ü','🎉 nagy, jeles napot tart','v_ue_rovid'],
+  ['ünnepélyes','ü','🎉 nagy, jeles','v_ue_rovid'],
+  ['üzen','ü','📩 átadja, amit mondani kell','v_ue_rovid'],
+  ['üzenet','ü','📩 mit mondjunk','v_ue_rovid'],
+  ['üzenőfüzet','ü','📓 iskolai kis könyv, ebbe írnak','v_ue_rovid'],
+  ['üzenőfal','ü','📌 papírok a falon','v_ue_rovid'],
+  ['üdvözöl','ü','👋 köszönt','v_ue_rovid'],
+  ['üdvözlet','ü','👋 köszöntés','v_ue_rovid'],
+  ['üres','ü','🥫 semmi nincs benne','v_ue_rovid'],
+  ['ürügy','ü','🤥 kifogás','v_ue_rovid'],
+  ['üveg','ü','🪟 átlátszó','v_ue_rovid'],
+  ['üveges','ü','🏺 átlátszó anyagból','v_ue_rovid'],
+  ['üveggolyó','ü','🔮 golyó','v_ue_rovid'],
+  ['üvegház','ü','🌱 melegház','v_ue_rovid'],
+  ['üzem','ü','🏭 gyár','v_ue_rovid'],
+  ['üzemel','ü','🏭 a gyár dolgozik','v_ue_rovid'],
+  ['üzemanyag','ü','⛽ benzin','v_ue_rovid'],
+  ['ütközik','ü','💥 egymásnak megy','v_ue_rovid'],
+  ['ütközet','ü','⚔️ harc','v_ue_rovid'],
+  ['ül','ü','🪑 a széken van','v_ue_rovid'],
+  ['ülés','ü','🪑 szék','v_ue_rovid'],
+  ['ülőke','ü','🪑 kis szék','v_ue_rovid'],
+  ['üt','ü','🥊 pofont ad','v_ue_rovid'],
+  ['ütés','ü','🥊 pofon','v_ue_rovid'],
+  ['ütő','ü','🎾 teniszben ezzel játszanak','v_ue_rovid'],
+  ['ütöget','ü','🥊 pofonokat ad','v_ue_rovid'],
+  ['űz','ű','🏃 kerget','v_ue_hosszu'],
+  ['űrhajó','ű','🚀 a csillagok közt repked','v_ue_hosszu'],
+  ['űrhajós','ű','🚀 ember a csillagok közt','v_ue_hosszu'],
+  ['űrlap','ű','📄 kitöltendő lap','v_ue_hosszu'],
+  ['űrszonda','ű','🛰️ messze, a csillagok közé megy','v_ue_hosszu'],
+  ['űrutazás','ű','🚀 utazás a csillagok közt','v_ue_hosszu'],
+  ['tűzhányó','ű','🌋 lávát köp','v_ue_hosszu'],
+  ['tűzhely','ű','🔥 itt főznek','v_ue_hosszu'],
+  ['tűzoltó','ű','🚒 a lángot eloltja','v_ue_hosszu'],
+  ['tűzcsap','ű','🚒 piros csap','v_ue_hosszu'],
+  ['tűlevelű','ű','🌲 fenyő','v_ue_hosszu'],
+  ['tűszúrás','ű','🩺 szúrás','v_ue_hosszu'],
+  ['tűpárna','ű','🧵 varráshoz','v_ue_hosszu'],
+  ['gyűrű','ű','💍 az ujjra megy','v_ue_hosszu'],
+  ['gyűrűs','ű','💍 ékszer van rajta','v_ue_hosszu'],
+  ['gyűrűsujj','ű','💍 ide megy az ékszer','v_ue_hosszu'],
+  ['gyűr','ű','🥊 a papírt összegyúrja','v_ue_hosszu'],
+  ['gyűrődik','ű','📄 a papír ráncos lesz','v_ue_hosszu'],
+  ['nyűg','ű','😩 bosszúság','v_ue_hosszu'],
+  ['nyűgös','ű','😩 bosszús, nyafogó','v_ue_hosszu'],
+  ['szűk','ű','👖 a nadrág kicsi rá','v_ue_hosszu'],
+  ['szűkül','ű','👖 a nadrág kicsi lesz','v_ue_hosszu'],
+  ['szűr','ű','🥤 a vizet tisztítja','v_ue_hosszu'],
+  ['szűrés','ű','🥤 a vizet tisztítja','v_ue_hosszu'],
+  ['szűrő','ű','🥤 a vizet tisztítja','v_ue_hosszu'],
+  ['szüret','ü','🍇 szőlőt szednek','v_ue_rovid'],
+  ['szüretel','ü','🍇 szőlőt szed','v_ue_rovid'],
+  ['szünet','ü','🔔 az iskolában nincs tanítás','v_ue_rovid'],
+  ['szünetel','ü','⏸️ megáll','v_ue_rovid'],
+  ['szül','ü','👶 gyermeket hoz a világra','v_ue_rovid'],
+  ['szülő','ü','👨‍👩‍👧 apa, anya','v_ue_rovid'],
+  ['szülött','ü','👶 most jött a világra','v_ue_rovid'],
+  ['születésnap','ü','🎂 torta, gyertya','v_ue_rovid'],
+  ['születik','ü','👶 a világra jön','v_ue_rovid'],
+  ['szülész','ü','🏥 orvos','v_ue_rovid'],
+  ['küld','ü','📦 postára adja','v_ue_rovid'],
+  ['küldemény','ü','📦 csomag','v_ue_rovid'],
+  ['küldönc','ü','🏃 a csomagot viszi','v_ue_rovid'],
+  ['küszködik','ü','💪 nagyon igyekszik','v_ue_rovid'],
+  ['küszöb','ü','🚪 az ajtó alatt','v_ue_rovid'],
+  ['kürt','ü','🎺 fúvós hangszer','v_ue_rovid'],
+  ['kürtszó','ü','🎺 a hangszer hangja','v_ue_rovid'],
+  ['kürtös','ü','🎺 zenész, aki fújja','v_ue_rovid'],
+  ['külföld','ü','✈️ más ország','v_ue_rovid'],
+  ['külföldi','ü','✈️ más országból való','v_ue_rovid'],
+  ['külön','ü','🧩 nem egyben, hanem önállóan','v_ue_rovid'],
+  ['különleges','ü','✨ nem mindennapi','v_ue_rovid'],
+  ['különbség','ü','⚖️ miben más','v_ue_rovid'],
+  ['különc','ü','🧙 mindig más, mint a többiek','v_ue_rovid'],
+  ['küzdelem','ü','🥊 harc','v_ue_rovid'],
+  ['küzd','ü','🥊 harcol','v_ue_rovid'],
+  ['mű','ű','🎨 festmény, szobor','v_ue_hosszu'],
+  ['művész','ű','🎨 fest','v_ue_hosszu'],
+  ['művészet','ű','🎨 festés, zene, tánc','v_ue_hosszu'],
+  ['műanyag','ű','🥤 pohár, amit nem törnek el','v_ue_hosszu'],
+  ['műsor','ű','📺 a tévében megy','v_ue_hosszu'],
+  ['műtő','ű','🏥 ahol operálnak','v_ue_hosszu'],
+  ['műtét','ű','🏥 operáció','v_ue_hosszu'],
+  ['műugrás','ű','🏊 a deszkáról a vízbe ugrik','v_ue_hosszu'],
+  ['műút','ű','🛣️ aszfaltos út','v_ue_hosszu'],
+  ['műhold','ű','🛰️ a Föld fölött kering','v_ue_hosszu'],
+  ['műemlék','ű','🏛️ régi, védett építmény','v_ue_hosszu'],
+  ['műtrágya','ű','🌱 a növényeket táplálja','v_ue_hosszu'],
+  ['működik','ű','⚙️ rendben megy','v_ue_hosszu'],
+  ['működés','ű','⚙️ rendben megy','v_ue_hosszu'],
+  ['műhely','ű','🔧 ahol kézzel dolgoznak','v_ue_hosszu']
+];
+
+/* ------------------ u / ú ------------------ */
+const U = [
+  ['út','ú','🛣️ aszfaltos, azon közlekednek','v_u_par'],
+  ['útfelújítás','ú','🛣️ az aszfaltot cserélik','v_u_hosszu'],
+  ['útlezárás','ú','🚧 nem lehet továbbmenni','v_u_hosszu'],
+  ['útszéli','ú','🛣️ a szélén van','v_u_hosszu'],
+  ['útjelző','ú','🚸 tábla, ami jelzi az irányt','v_u_hosszu'],
+  ['úttörő','ú','🚩 aki elsőként megy','v_u_hosszu'],
+  ['útvonal','ú','🗺️ amerre menni kell','v_u_hosszu'],
+  ['úr','ú','🎩 kalapos férfi','v_u_hosszu'],
+  ['új','ú','✨ nem régi','v_u_par'],
+  ['újra','ú','🔁 még egyszer','v_u_hosszu'],
+  ['újít','ú','🔧 rendbe hoz, modernebbé tesz','v_u_hosszu'],
+  ['újság','ú','📰 napilap','v_u_hosszu'],
+  ['újságíró','ú','📝 a híreket írja','v_u_hosszu'],
+  ['úszik','ú','🏊 a medencében mozog','v_u_hosszu'],
+  ['úszás','ú','🏊 sport a vízben','v_u_hosszu'],
+  ['úszó','ú','🏊 versenyző a vízben','v_u_hosszu'],
+  ['úszómedence','ú','🏊 nagy medence','v_u_hosszu'],
+  ['úszómester','ú','🏊 vigyáz a medencénél','v_u_hosszu'],
+  ['úszógumi','ú','🛟 karika, amit a vízbe visznek','v_u_hosszu'],
+  ['úszkál','ú','🏊 ide-oda mozog a vízben','v_u_hosszu'],
+  ['úszósapka','ú','🏊 a fejre kell tenni','v_u_hosszu'],
+  ['úszószemüveg','ú','🥽 a szemét védi a vízben','v_u_hosszu'],
+  ['úszóverseny','ú','🏊 verseny a vízben','v_u_hosszu'],
+  ['uszoda','u','🏊 fedett medence','v_u_rovid'],
+  ['uszadék','u','🌊 a víz sodorja','v_u_rovid'],
+  ['ujj','u','✋ a kezünkön öt van','v_u_par'],
+  ['ujja','u','✋ a kéz végén','v_u_rovid'],
+  ['ujjong','u','🎉 hangosan örül','v_u_rovid'],
+  ['uzsonna','u','🥪 tízórai','v_u_rovid'],
+  ['uzsonnásdoboz','u','🥪 doboz, amibe teszik','v_u_rovid'],
+  ['utca','u','🏘️ házak között vezet','v_u_rovid'],
+  ['utcai','u','🏘️ kint van, nem bent','v_u_rovid'],
+  ['utazás','u','🚌 vonattal megy messzire','v_u_rovid'],
+  ['utazik','u','🚌 vonattal megy messzire','v_u_rovid'],
+  ['utas','u','🚌 a járművön ül','v_u_rovid'],
+  ['utolsó','u','🏁 a sor végén van','v_u_rovid'],
+  ['utána','u','⏩ azt követően','v_u_rovid'],
+  ['utánajár','u','🔍 kideríti','v_u_rovid'],
+  ['utólag','u','⏩ később','v_u_rovid'],
+  ['utód','u','👶 a gyereke','v_u_rovid'],
+  ['hullik','u','🍂 a hó esik','v_u_rovid'],
+  ['hulladék','u','🗑️ szemét','v_u_rovid'],
+  ['hullám','u','🌊 a tengeren ringat','v_u_rovid'],
+  ['huzat','u','💨 az ablaknál hideg levegő áramlik','v_u_par'],
+  ['huzal','u','🔌 vezeték, áram folyik benne','v_u_rovid'],
+  ['húz','ú','🧲 maga mögött vonszolja','v_u_par'],
+  ['húsz','ú','2️⃣ két tíz együtt','v_u_hosszu'],
+  ['huszadik','u','2️⃣ sorrendben','v_u_rovid'],
+  ['huszonegy','u','2️⃣1️⃣ szám','v_u_rovid'],
+  ['huszár','u','🐎 lovas katona','v_u_rovid'],
+  ['húsvét','ú','🐰 tojásfestő ünnep','v_u_hosszu'],
+  ['húsvéti','ú','🐰 tojásfestő','v_u_hosszu'],
+  ['hús','ú','🍖 a tányéron, csirkéből is lehet','v_u_hosszu'],
+  ['húsos','ú','🍖 sok benne a fehérje','v_u_hosszu'],
+  ['kút','ú','🕳️ vizet mernek belőle','v_u_par'],
+  ['kutya','u','🐕 házőrző állat','v_u_par'],
+  ['kutyus','u','🐕 becézve így hívják','v_u_rovid'],
+  ['kutyaól','u','🏠 a házőrző állat háza','v_u_rovid'],
+  ['kuckó','u','🏠 kis sarok, ahol elrejtőzhetsz','v_u_rovid'],
+  ['kulcs','u','🔑 az ajtót nyitja','v_u_rovid'],
+  ['kulcscsomó','u','🔑 sok van rajta','v_u_rovid'],
+  ['kulacs','u','🥤 innivalót viszünk benne','v_u_rovid'],
+  ['kuka','u','🗑️ szemétgyűjtő edény','v_u_rovid'],
+  ['kukásautó','u','🚛 a szemetet viszi','v_u_rovid'],
+  ['kukorica','u','🌽 sárga, édes, pattogtatva finom','v_u_rovid'],
+  ['kukoricás','u','🌽 ezzel készült étel','v_u_rovid'],
+  ['kukorékol','u','🐓 a kakas hangja','v_u_rovid'],
+  ['kukucskál','u','👀 óvatosan benéz','v_u_rovid'],
+  ['kuncog','u','😄 halkan nevet','v_u_rovid'],
+  ['kunyhó','u','🏚️ kicsi, egyszerű ház','v_u_rovid'],
+  ['kupa','u','🏆 serleg','v_u_rovid'],
+  ['kupac','u','📚 egy rakás','v_u_rovid'],
+  ['kurta','u','📏 rövid','v_u_rovid'],
+  ['kuruttyol','u','🐸 a béka hangja','v_u_rovid'],
+  ['kutyagol','u','🚶 lassan megy','v_u_rovid'],
+  ['kukac','u','🐛 féreg','v_u_rovid'],
+  ['kullancs','u','🐛 erdei csípős bogár','v_u_rovid'],
+  ['kullog','u','🚶 lassan megy','v_u_rovid'],
+  ['bukfenc','u','🤸 a földön gördül át','v_u_rovid'],
+  ['bukfencezik','u','🤸 a földön gördül át','v_u_rovid'],
+  ['bugyi','u','👙 alsónemű','v_u_rovid'],
+  ['bugyogó','u','👖 bő, laza nadrág','v_u_rovid'],
+  ['bugyborékol','u','💧 a víz hangosan forog','v_u_rovid'],
+  ['bunda','u','🧥 meleg, szőrös kabát','v_u_rovid'],
+  ['bundás','u','🧥 szőrös','v_u_rovid'],
+  ['szundi','u','😴 kis alvás napközben','v_u_rovid'],
+  ['szunyókál','u','😴 kis alvás napközben','v_u_rovid'],
+  ['szundít','u','😴 kicsit alszik','v_u_rovid'],
+  ['szunnyad','u','😴 alszik','v_u_rovid'],
+  ['szuszog','u','😮‍💨 hangosan lélegzik','v_u_rovid'],
+  ['szusszan','u','😮‍💨 egyet lélegzik','v_u_rovid'],
+  ['szurkol','u','📣 bátorítja a csapatot','v_u_rovid'],
+  ['szurkoló','u','📣 bátorítja a csapatot','v_u_rovid'],
+  ['szurony','u','🔫 a fegyver végén van','v_u_rovid'],
+  ['tusa','u','🏑 bot, amivel játszanak','v_u_rovid'],
+  ['tusfürdő','u','🛁 a fürdéshez való','v_u_rovid'],
+  ['tusol','u','🚿 a fürdőben tisztálkodik','v_u_rovid'],
+  ['tuja','u','🌲 örökzöld növény','v_u_rovid'],
+  ['tucat','u','1️⃣2️⃣ tizenkettő','v_u_rovid'],
+  ['tucatnyi','u','1️⃣2️⃣nyi darab','v_u_rovid'],
+  ['túr','ú','🐖 az orrával kotor a földben','v_u_hosszu'],
+  ['túra','ú','🥾 nagy sétálás','v_u_hosszu'],
+  ['túrázik','ú','🥾 nagy sétát tesz','v_u_hosszu'],
+  ['túró','ú','🥛 fehér, morzsás tejtermék','v_u_hosszu'],
+  ['túrós','ú','🥛 ezzel töltik a rétest','v_u_hosszu'],
+  ['túrósbatyu','ú','🥛 édes tészta','v_u_hosszu'],
+  ['túlméretes','ú','📦 nagyobb a kelleténél','v_u_hosszu'],
+  ['túlságosan','ú','😮 nagyon','v_u_hosszu'],
+  ['túsz','ú','🚨 fogva tartják','v_u_hosszu'],
+  ['bútor','ú','🛋️ asztal, szék, ágy','v_u_hosszu'],
+  ['bútoroz','ú','🛋️ berendezi a lakást','v_u_hosszu'],
+  ['búcsú','ú','🎡 vásár a templom ünnepén','v_u_hosszu'],
+  ['búcsúzik','ú','👋 elköszön','v_u_hosszu'],
+  ['búvár','ú','🤿 a víz alatt merül','v_u_hosszu'],
+  ['búza','ú','🌾 lisztet őrölnek belőle','v_u_hosszu'],
+  ['búzamező','ú','🌾 arany színű tábla','v_u_hosszu'],
+  ['búzakalász','ú','🌾 sárga, aranyos virág','v_u_hosszu'],
+  ['búzaliszt','ú','🌾 fehér por, kenyérhez','v_u_hosszu'],
+  ['fúj','ú','💨 a szél erősen teszi','v_u_hosszu'],
+  ['fúvós','ú','🎺 hangszer, amibe levegőt kell nyomni','v_u_hosszu'],
+  ['fúvószenekar','ú','🎺 trombita, kürt','v_u_hosszu'],
+  ['gúny','ú','😏 kinevet valakit','v_u_hosszu'],
+  ['gúnyol','ú','😏 kinevet valakit','v_u_hosszu'],
+  ['gúnyolódik','ú','😏 kinevet valakit','v_u_hosszu'],
+  ['húga','ú','👧 a testvére, lány','v_u_hosszu'],
+  ['június','ú','📅 a hatodik hónap','v_u_hosszu'],
+  ['július','ú','📅 a hetedik hónap','v_u_hosszu'],
+  ['múzeum','ú','🏛️ képeket nézünk benne','v_u_hosszu'],
+  ['múlik','ú','⏳ az idő megy','v_u_hosszu'],
+  ['múlt','ú','⏳ ami már megtörtént','v_u_hosszu'],
+  ['múltkor','ú','⏳ nemrég','v_u_hosszu'],
+  ['nyúlik','ú','📏 hosszabb lesz','v_u_hosszu'],
+  ['nyújt','ú','🤸 hosszabbra teszi','v_u_hosszu'],
+  ['nyújtás','ú','🤸 bemelegítés','v_u_hosszu'],
+  ['nyújtózik','ú','🤸 bemelegít','v_u_hosszu'],
+  ['nyúlékony','ú','📏 könnyen hosszabbodik','v_u_hosszu'],
+  ['szúnyog','ú','🦟 csípős rovar','v_u_hosszu'],
+  ['szúnyogháló','ú','🦟 az ablakon véd','v_u_hosszu'],
+  ['szúnyogcsípés','ú','🦟 viszket','v_u_hosszu'],
+  ['szomorú','ú','😢 nem vidám','v_u_hosszu'],
+  ['szomorúság','ú','😢 nem vidám érzés','v_u_hosszu'],
+  ['szomorúan','ú','😢 nem vidáman','v_u_hosszu']
+];
+
+</script>
+<script>
+'use strict';
+/* =========================================================
+   Helyesírás-kvíz – alkalmazás
+   ========================================================= */
+
+const TOPICS = {
+  lyj: { id:'lyj', label:'ly vagy j',  cat:'ly – j',  opts:['ly','j'], list:LYJ, color:'#5b5bd6' },
+  oe:  { id:'oe',  label:'ö vagy ő',   cat:'ö – ő',   opts:['ö','ő'],  list:OE,  color:'#0fa3a3' },
+  ue:  { id:'ue',  label:'ü vagy ű',   cat:'ü – ű',   opts:['ü','ű'],  list:UE,  color:'#8e44ad' },
+  u:   { id:'u',   label:'u vagy ú',   cat:'u – ú',   opts:['u','ú'],  list:U,   color:'#e07a1f' }
+};
+const TKEYS = ['lyj','oe','ue','u'];
+
+/* ---------- segédfüggvények ---------- */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function blank(word, answer){ return word.split(answer).join('?').replace(/\?{2,}/g,'?'); }
+function esc(s){ return String(s).replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+/* a kérdéses betű(k) kiemelése a teljes szóban */
+function hl(word, answer){ return esc(word).split(esc(answer)).join('<b>'+esc(answer)+'</b>'); }
+
+function makeItem(t, arr){
+  const [word, answer, hint, rule] = arr;
+  return { topic:t.id, word, answer, hint, rule, display:blank(word,answer), opts:t.opts.slice() };
+}
+const ITEMS = {};
+TKEYS.forEach(k => { ITEMS[k] = TOPICS[k].list.map(a => makeItem(TOPICS[k], a)); });
+const ALL_COUNT = TKEYS.reduce((s,k)=>s+ITEMS[k].length,0);
+
+/* ---------- tárolás ---------- */
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+const DEF_SETTINGS = { topics:['lyj','oe','ue','u'], count:10, timer:'per', sec:10, sound:true, dunno:true, noRepeat:true };
+let S = Object.assign({}, DEF_SETTINGS, LS.get('hk_settings', {}));
+function saveSettings(){ LS.set('hk_settings', S); }
+
+/* ---------- hang ---------- */
+let AC = null;
+function beep(kind){
+  if(!S.sound) return;
+  try{
+    AC = AC || new (window.AudioContext||window.webkitAudioContext)();
+    const t = AC.currentTime;
+    const notes = kind==='ok' ? [660,880] : kind==='bad' ? [220,180] : [440];
+    notes.forEach((f,i)=>{
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = kind==='bad' ? 'sawtooth' : 'sine';
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t+i*0.11);
+      g.gain.exponentialRampToValueAtTime(0.16, t+i*0.11+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t+i*0.11+0.16);
+      o.connect(g); g.connect(AC.destination);
+      o.start(t+i*0.11); o.stop(t+i*0.11+0.18);
+    });
+  }catch(e){}
+}
+
+/* ---------- képernyőváltás ---------- */
+const SCREENS = ['home','quiz','result','rules','words'];
+function show(name){
+  SCREENS.forEach(s => $('#s-'+s).classList.toggle('hidden', s!==name));
+  $$('#nav button').forEach(b => b.classList.toggle('active', b.dataset.s===name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function buildNav(){
+  const items = [['home','🏠 Kezdés'],['rules','📖 Szabályok'],['words','🔎 Szavak']];
+  $('#nav').innerHTML = items.map(([s,l])=>`<button data-s="${s}">${l}</button>`).join('');
+  $$('#nav button').forEach(b => b.onclick = ()=>{ stopTimer(); if(b.dataset.s==='rules') renderRules(); if(b.dataset.s==='words') renderWords(); show(b.dataset.s); });
+}
+
+/* =========================================================
+   KEZDŐKÉPERNYŐ
+   ========================================================= */
+function chip(text, on, cls){ return `<button class="chip ${cls||''}" aria-pressed="${!!on}">${text}</button>`; }
+
+function renderHome(){
+  // témák
+  $('#topicChips').innerHTML = TKEYS.map(k=>{
+    const t = TOPICS[k], on = S.topics.includes(k);
+    return `<button class="chip" data-t="${k}" aria-pressed="${on}">${t.label} <span class="k">${ITEMS[k].length} szó</span></button>`;
+  }).join('');
+  $$('#topicChips .chip').forEach(b => b.onclick = ()=>{
+    const k = b.dataset.t;
+    const i = S.topics.indexOf(k);
+    if(i>=0){ if(S.topics.length>1) S.topics.splice(i,1); } else S.topics.push(k);
+    saveSettings(); renderHome();
+  });
+  $('#presetAll').onclick = ()=>{ S.topics = TKEYS.slice(); saveSettings(); renderHome(); };
+  $('#presetLyj').onclick = ()=>{ S.topics = ['lyj']; saveSettings(); renderHome(); };
+  $('#presetVow').onclick = ()=>{ S.topics = ['oe','ue','u']; saveSettings(); renderHome(); };
+
+  // kérdésszám
+  const pool = S.topics.reduce((s,k)=>s+ITEMS[k].length,0);
+  const counts = [5,10,15,20,25,30,40,50].filter(n=>n<=Math.max(pool,5));
+  if(!counts.includes(S.count)) S.count = counts[counts.length-1] || 10;
+  $('#countChips').innerHTML = counts.map(n=>
+    `<button class="chip big" data-n="${n}" aria-pressed="${S.count===n}">${n}</button>`).join('');
+  $$('#countChips .chip').forEach(b => b.onclick = ()=>{ S.count = +b.dataset.n; saveSettings(); renderHome(); });
+  $('#poolInfo').textContent = `A kiválasztott témákban összesen ${pool} szó van – minden teszt véletlenszerűen válogat közülük.`;
+
+  // időmérő
+  const tm = [['per','⏱️ Kérdésenként'],['total','⏳ Összesen ennyi idő'],['off','🚫 Nincs időmérő']];
+  $('#timerChips').innerHTML = tm.map(([v,l])=>`<button class="chip" data-m="${v}" aria-pressed="${S.timer===v}">${l}</button>`).join('');
+  $$('#timerChips .chip').forEach(b => b.onclick = ()=>{ S.timer = b.dataset.m; saveSettings(); renderHome(); });
+  const secs = [5,8,10,15,20,30];
+  $('#secChips').innerHTML = (S.timer==='off' ? '' :
+    `<span class="tiny" style="align-self:center;margin-right:4px">${S.timer==='per'?'Másodperc kérdésenként:':'Másodperc összesen (× kérdések):'}</span>` +
+    secs.map(n=>`<button class="chip" data-s="${n}" aria-pressed="${S.sec===n}">${n} mp</button>`).join(''));
+  $$('#secChips .chip').forEach(b => b.onclick = ()=>{ S.sec = +b.dataset.s; saveSettings(); renderHome(); });
+
+  // extrák
+  $('#optSound').checked = S.sound;  $('#optSound').onchange = e=>{ S.sound=e.target.checked; saveSettings(); beep('tick'); };
+  $('#optDunno').checked = S.dunno;  $('#optDunno').onchange = e=>{ S.dunno=e.target.checked; saveSettings(); };
+  $('#optRepeat').checked = S.noRepeat; $('#optRepeat').onchange = e=>{ S.noRepeat=e.target.checked; saveSettings(); };
+
+  $('#startBtn').onclick = ()=> startQuiz(buildQuiz());
+  renderStats();
+}
+
+function renderStats(){
+  const st = LS.get('hk_stats', null);
+  if(!st || !st.tests){ $('#statsCard').classList.add('hidden'); return; }
+  $('#statsCard').classList.remove('hidden');
+  const pct = st.total ? Math.round(100*st.correct/st.total) : 0;
+  const per = TKEYS.map(k=>{
+    const d = (st.byTopic||{})[k]; if(!d || !d.n) return '';
+    const p = Math.round(100*d.ok/d.n);
+    return `<div class="stat"><div class="l">${TOPICS[k].label}</div><div class="v">${p}%</div>
+      <div class="histbar"><i style="width:${p}%"></i></div><div class="tiny">${d.ok}/${d.n} helyes</div></div>`;
+  }).join('');
+  $('#statsBox').innerHTML = `
+    <div class="grid2">
+      <div class="stat"><div class="l">Tesztek</div><div class="v">${st.tests}</div></div>
+      <div class="stat"><div class="l">Összesített</div><div class="v">${pct}%</div>
+        <div class="histbar"><i style="width:${pct}%"></i></div><div class="tiny">${st.correct}/${st.total} helyes válasz</div></div>
+      <div class="stat"><div class="l">Legjobb eredmény</div><div class="v">${st.best||0}%</div></div>
+      ${per}
+    </div>`;
+}
+
+/* =========================================================
+   KVÍZ ÖSSZEÁLLÍTÁSA
+   ========================================================= */
+function buildQuiz(forceItems){
+  if(forceItems) return forceItems;
+  const topics = shuffle(S.topics.slice());
+  const recent = S.noRepeat ? LS.get('hk_recent', []) : [];
+  const buckets = {};
+  topics.forEach(k=>{
+    let pool = shuffle(ITEMS[k]);
+    if(recent.length){
+      const fresh = pool.filter(it=>!recent.includes(it.word));
+      if(fresh.length) pool = fresh.concat(pool.filter(it=>recent.includes(it.word)));
+    }
+    buckets[k] = pool;
+  });
+  const out = []; let ti = 0, guard = 0;
+  while(out.length < S.count && guard < S.count*20){
+    guard++;
+    const k = topics[ti % topics.length]; ti++;
+    const b = buckets[k];
+    if(!b.length) continue;
+    out.push(b.shift());
+    if(!b.length) buckets[k] = shuffle(ITEMS[k]); // ha elfogyott, újrakezdjük
+  }
+  return shuffle(out).slice(0, S.count);
+}
+
+/* =========================================================
+   KVÍZ MENETE
+   ========================================================= */
+let Q = null;    // { items, i, results, startedAt, answered }
+let LAST = null; // az utolsó befejezett teszt (az „Ugyanez újra” gombhoz)
+let T = null;   // időmérő állapot
+
+function startQuiz(items){
+  Q = { items, i:0, results:[], startedAt:Date.now(), answered:false, timeout:false };
+  show('quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const it = Q.items[Q.i];
+  Q.answered = false; Q.timeout = false;
+  $('#qCount').textContent = `${Q.i+1}/${Q.items.length}`;
+  $('#progFill').style.width = (100*Q.i/Q.items.length)+'%';
+  const ok = Q.results.filter(r=>r.correct).length;
+  $('#scOk').textContent = '✓ '+ok;
+  $('#scBad').textContent = '✗ '+(Q.results.length-ok);
+  const t = TOPICS[it.topic];
+  $('#qCat').textContent = t.cat;
+  $('#qCat').style.background = t.color+'1a';
+  $('#qCat').style.color = t.color;
+  $('#qWord').innerHTML = it.display.split('?').join('<span class="gap">?</span>');
+  $('#qHint').textContent = 'Segítség: ' + it.hint;
+  $('#qFb').innerHTML = '';
+
+  const opts = it.opts.map((v,i)=>`<button class="opt" data-v="${esc(v)}"><span class="num">${i+1}</span>${esc(v)}</button>`).join('');
+  const dunno = (S.dunno ? `<button class="opt small" data-v="__skip">🤷 Nem tudom</button>` : '');
+  $('#qOpts').innerHTML = opts + dunno;
+  $$('#qOpts .opt').forEach(b => b.onclick = ()=> answer(b.dataset.v));
+
+  startTimer(it);
+}
+
+function startTimer(it){
+  stopTimer();
+  const wrap = $('#timerWrap');
+  if(S.timer==='off'){ wrap.classList.add('hidden'); return; }
+  wrap.classList.remove('hidden');
+  const total = S.timer==='per' ? S.sec*1000 : S.sec*Q.items.length*1000;
+  T = { left: total, total, mode:S.timer, tick:null };
+  paintTimer();
+  T.tick = setInterval(()=>{
+    T.left -= 100;
+    if(T.left <= 0){
+      T.left = 0; paintTimer(); stopTimer();
+      if(T.mode==='per') answer('__timeout');
+      else endQuiz(true);
+      return;
+    }
+    paintTimer();
+  }, 100);
+}
+function paintTimer(){
+  if(!T) return;
+  const p = Math.max(0, T.left/T.total);
+  $('#tFill').style.width = (p*100)+'%';
+  $('#tNum').textContent = '⏱ ' + Math.ceil(T.left/1000) + ' mp';
+  const bar = $('#tBar');
+  bar.classList.toggle('warn', p<=0.4 && p>0.18);
+  bar.classList.toggle('danger', p<=0.18);
+}
+function stopTimer(){ if(T && T.tick) clearInterval(T.tick); if(T) T.tick=null; }
+
+/* ---------- válaszadás ---------- */
+function answer(v){
+  if(!Q || Q.answered) return;
+  const it = Q.items[Q.i];
+  const timeout = (v==='__timeout');
+  const skip = (v==='__skip');
+  if(!timeout && !skip && !it.opts.includes(v)) return;
+  Q.answered = true;
+  stopTimer();
+
+  const correct = !timeout && !skip && v===it.answer;
+  const spent = timeout ? null : Math.max(0, (S.timer==='per' ? (S.sec*1000 - (T?T.left:0)) : 0));
+  Q.results.push({ item:it, picked: timeout?null:v, correct, timeout, skip, ms:spent });
+
+  // gombok állapota
+  $$('#qOpts .opt').forEach(b=>{
+    b.disabled = true;
+    const bv = b.dataset.v;
+    if(bv===it.answer) b.classList.add('right');
+    else if(bv===v) b.classList.add('wrong');
+  });
+  // szó kitöltése
+  $('#qWord').innerHTML = it.display.split('?').join(
+    `<span class="gap filled">${esc(it.answer)}</span>`);
+
+  beep(correct?'ok':'bad');
+
+  const rule = RULES[it.rule] || RULES.tip_altalanos;
+  const head = correct ? 'Helyes! 🎉' : timeout ? '⏰ Lejárt az idő!' : skip ? '🤷 Semmi baj, nézzük a megoldást!' : 'Sajnos most hibás 😕';
+  const pickedTxt = correct ? '' : timeout ? '' : skip ? '' :
+    `<div class="tiny" style="margin-bottom:8px">A te tipped: <b>${esc(v)}</b> – a helyes: <b>${esc(it.answer)}</b></div>`;
+  $('#qFb').innerHTML = `
+    <div class="fb ${correct?'ok':'bad'}" role="status">
+      <div class="t">${head}</div>
+      ${pickedTxt}
+      <div class="w">${hl(it.word, it.answer)}</div>
+      <div class="hint" style="margin:0 0 10px">${esc(it.hint)}</div>
+      <div class="rule" style="border-left-color:${rule.color}">
+        <span class="b" style="background:${rule.color}1a;color:${rule.color}">${esc(rule.badge)}</span>
+        <div class="rt">${esc(rule.title)}</div>
+        <p>${rule.text}</p>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="nextBtn">${Q.i+1 < Q.items.length ? 'Következő →' : '🏁 Eredmény'}</button>
+        <span class="tiny">${Q.i+1}/${Q.items.length} · Enterrel is tovább</span>
+      </div>
+    </div>`;
+  const nb = $('#nextBtn'); nb.onclick = next; nb.focus({preventScroll:true});
+
+  // nemrég használt szavak
+  if(S.noRepeat){
+    const r = LS.get('hk_recent', []); r.unshift(it.word);
+    LS.set('hk_recent', r.slice(0,40));
+  }
+}
+
+function next(){
+  if(!Q || !Q.answered) return;
+  if(Q.i+1 < Q.items.length){ Q.i++; renderQuestion(); }
+  else endQuiz(false);
+}
+
+/* ---------- eredmény ---------- */
+function endQuiz(byTimeout){
+  stopTimer();
+  if(!Q) return;
+  if(byTimeout){
+    for(let k=Q.i + (Q.answered?1:0); k<Q.items.length; k++){
+      Q.results.push({ item:Q.items[k], picked:null, correct:false, timeout:true, skip:false, ms:null });
+    }
+  }
+  const items = Q.items, res = Q.results;
+  const ok = res.filter(r=>r.correct).length;
+  const n = res.length;
+  const pct = n? Math.round(100*ok/n) : 0;
+  const secs = Math.round((Date.now()-Q.startedAt)/1000);
+
+  // statisztika mentése
+  const st = LS.get('hk_stats', { tests:0,total:0,correct:0,best:0,byTopic:{} });
+  st.tests++; st.total += n; st.correct += ok; st.best = Math.max(st.best||0, pct);
+  st.byTopic = st.byTopic||{};
+  res.forEach(r=>{
+    const d = st.byTopic[r.item.topic] || (st.byTopic[r.item.topic] = {n:0,ok:0});
+    d.n++; if(r.correct) d.ok++;
+  });
+  st.last = (st.last||[]).concat([{d:Date.now(),pct,n,ok}]).slice(-12);
+  LS.set('hk_stats', st);
+
+  const medal = pct>=90?'🏆':pct>=75?'🥇':pct>=60?'🥈':pct>=40?'🥉':'💪';
+  const msg = pct>=90?'Zseniális! Szinte mindent tudsz!':pct>=75?'Szuper eredmény! 👏':pct>=60?'Jól haladsz, még egy kis gyakorlás!':pct>=40?'Ez most nehezebb volt – nézd meg a szabályokat!':'Semmi baj! A gyakorlás teszi a mestert. 💪';
+  $('#rMedal').textContent = medal;
+  $('#rScore').textContent = `${ok}/${n}`;
+  $('#rPct').textContent = pct+'%';
+  $('#rMsg').textContent = msg + (byTimeout?' (Lejárt az idő!)':'');
+
+  const perTopic = TKEYS.map(k=>{
+    const rs = res.filter(r=>r.item.topic===k); if(!rs.length) return '';
+    const o = rs.filter(r=>r.correct).length;
+    return `<div class="stat"><div class="l">${TOPICS[k].label}</div><div class="v">${o}/${rs.length}</div>
+      <div class="histbar"><i style="width:${Math.round(100*o/rs.length)}%"></i></div></div>`;
+  }).join('');
+  $('#rStats').innerHTML = `
+    <div class="stat"><div class="l">Helyes</div><div class="v" style="color:var(--ok)">${ok}</div></div>
+    <div class="stat"><div class="l">Hibás</div><div class="v" style="color:var(--bad)">${n-ok}</div></div>
+    <div class="stat"><div class="l">Idő</div><div class="v">${secs} mp</div></div>
+    <div class="stat"><div class="l">Átlag / kérdés</div><div class="v">${n?Math.round(secs/n):0} mp</div></div>
+    ${perTopic}`;
+
+  const bad = res.filter(r=>!r.correct);
+  $('#rMistakes').innerHTML = bad.length ? bad.map(r=>{
+    const rule = RULES[r.item.rule]||RULES.tip_altalanos;
+    const w = hl(r.item.word, r.item.answer);
+    const tip = r.timeout? '<s>nem válaszoltál</s>' : r.skip? '<s>nem tudom</s>' : '<s>'+esc(r.picked)+'</s>';
+    return `<div class="mistake">
+      <div class="mw">${tip} → ${w} <span class="tiny">(${esc(r.item.hint)})</span></div>
+      <div class="mr"><b style="color:${rule.color}">${esc(rule.title)}</b> – ${rule.text}</div>
+    </div>`;
+  }).join('') : '<div class="tiny">🎉 Egyetlen hiba sem volt!</div>';
+
+  LAST = { items: items.slice() };
+  $('#rAgain').onclick = ()=> startQuiz(LAST.items.slice());
+  $('#rMistakesBtn').onclick = ()=>{
+    const list = bad.map(r=>r.item);
+    if(!list.length){ startQuiz(Q.items.slice()); return; }
+    startQuiz(shuffle(list));
+  };
+  $('#rMistakesBtn').disabled = !bad.length;
+  $('#rNew').onclick = ()=>{ renderHome(); show('home'); };
+  Q = null;
+  show('result');
+}
+
+/* =========================================================
+   SZABÁLYOK
+   ========================================================= */
+let ruleTab = 'all';
+function renderRules(){
+  const groups = [['all','📚 Mind'],['ly/j','✍️ ly / j'],['ö–ő','ö–ő'],['ü–ű','ü–ű'],['u–ú','u–ú'],['tippek','💡 Tippek']];
+  $('#ruleTabs').innerHTML = groups.map(([g,l])=>`<button class="chip" data-g="${g}" aria-pressed="${ruleTab===g}">${l}</button>`).join('');
+  $$('#ruleTabs .chip').forEach(b=> b.onclick = ()=>{ ruleTab=b.dataset.g; renderRules(); });
+  const keys = Object.keys(RULES).filter(k=> ruleTab==='all' ? true : RULES[k].group===ruleTab);
+  $('#ruleList').innerHTML = keys.map(k=>{
+    const r = RULES[k];
+    const words = TKEYS.flatMap(t=>ITEMS[t]).filter(it=>it.rule===k).slice(0,14);
+    return `<div class="rulecard" style="border-left:6px solid ${r.color}">
+      <span class="b" style="background:${r.color}">${esc(r.badge)}</span>
+      <h3>${esc(r.title)}</h3>
+      <p>${r.text}</p>
+      ${words.length?`<div class="wlist">${words.map(it=>{
+        return `<span class="wtag">${hl(it.word,it.answer)}</span>`;}).join('')}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+/* =========================================================
+   SZAVAK BÖNGÉSZÉSE
+   ========================================================= */
+let wFilter = 'all';
+function renderWords(){
+  const opts = [['all','Minden szó']].concat(TKEYS.map(k=>[k, TOPICS[k].label]));
+  $('#wFilter').innerHTML = opts.map(([v,l])=>`<option value="${v}" ${wFilter===v?'selected':''}>${l}</option>`).join('');
+  $('#wFilter').onchange = e=>{ wFilter = e.target.value; renderWords(); };
+  const q = ($('#wSearch').value||'').trim().toLowerCase();
+  $('#wSearch').oninput = ()=> renderWords();
+  let items = TKEYS.filter(k=> wFilter==='all'||wFilter===k).flatMap(k=>ITEMS[k]);
+  if(q) items = items.filter(it=> it.word.toLowerCase().includes(q) || it.hint.toLowerCase().includes(q));
+  $('#wCount').textContent = `${items.length} szó · a kiemelt betű a kérdéses rész`;
+  $('#wList').innerHTML = items.map(it=>{
+    return `<span class="wtag" title="${esc(it.hint)}">${hl(it.word,it.answer)}</span>`;
+  }).join('');
+}
+
+/* =========================================================
+   BILLENTYŰZET
+   ========================================================= */
+document.addEventListener('keydown', e=>{
+  if($('#s-quiz').classList.contains('hidden')) return;
+  if(e.key>='1' && e.key<='9'){
+    const btns = $$('#qOpts .opt'); const b = btns[+e.key-1];
+    if(b && !b.disabled){ b.click(); e.preventDefault(); }
+  }
+  if(e.key==='Enter' || e.key===' '){
+    if(Q && Q.answered){ e.preventDefault(); next(); }
+  }
+  if(e.key==='Escape'){ stopTimer(); Q=null; renderHome(); show('home'); }
+});
+$('#quitBtn').onclick = ()=>{
+  if(Q && Q.results.length) endQuiz(true);           // értékeli, amit addig megoldott
+  else { stopTimer(); Q=null; renderHome(); show('home'); }
+};
+
+/* ---------- indítás ---------- */
+buildNav();
+renderHome();
+show('home');
+
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a54a4936fcd868bf',t:'MTc5MzY5NzQ0Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a54a4936fcd868bf',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

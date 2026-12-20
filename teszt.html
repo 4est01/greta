@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matek kvíz – 3. osztály</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Comic Sans MS", "Trebuchet MS", Arial, sans-serif;
+    background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    color: #2b2d42;
+  }
+  .card {
+    background: #fff;
+    width: 100%;
+    max-width: 560px;
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.18);
+    text-align: center;
+  }
+  h1 { margin: 0 0 8px; font-size: 2rem; }
+  p { font-size: 1.1rem; }
+  .hidden { display: none; }
+
+  button {
+    font-family: inherit;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 14px;
+    padding: 12px 26px;
+    cursor: pointer;
+    background: #4361ee;
+    color: #fff;
+    transition: transform .1s, background .2s;
+    margin-top: 10px;
+  }
+  button:hover { background: #3a0ca3; transform: scale(1.04); }
+  button.secondary { background: #8d99ae; }
+  button.secondary:hover { background: #6c757d; }
+
+  .levels { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin: 14px 0; }
+  .levels label {
+    border: 3px solid #4361ee;
+    border-radius: 14px;
+    padding: 10px 16px;
+    cursor: pointer;
+    font-size: 1.05rem;
+  }
+  .levels input { display: none; }
+  .levels input:checked + span { font-weight: bold; }
+  .levels label:has(input:checked) { background: #4361ee; color: #fff; }
+
+  .progress { background: #e9ecef; border-radius: 10px; height: 14px; overflow: hidden; margin-bottom: 8px; }
+  .progress div { height: 100%; width: 0; background: #06d6a0; transition: width .3s; }
+  .counter { color: #6c757d; margin-bottom: 14px; }
+
+  .question { font-size: 3rem; font-weight: bold; margin: 18px 0; letter-spacing: 2px; }
+  input[type="text"] {
+    font-family: inherit;
+    font-size: 2rem;
+    width: 200px;
+    text-align: center;
+    padding: 8px;
+    border: 3px solid #4361ee;
+    border-radius: 14px;
+    outline: none;
+  }
+  input[type="text"]:focus { border-color: #f72585; }
+  .warn { color: #d90429; height: 24px; margin: 6px 0 0; font-size: 1rem; }
+
+  .score { font-size: 3rem; margin: 6px 0; }
+  .msg { font-size: 1.3rem; margin-bottom: 14px; }
+  .results { text-align: left; margin-top: 16px; }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 1.05rem;
+  }
+  .row.ok { background: #d8f3dc; }
+  .row.bad { background: #ffd6d6; }
+  .row .q { font-weight: bold; white-space: nowrap; }
+  .row .a { text-align: right; }
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- Kezdőképernyő -->
+  <div id="start">
+    <h1>🧮 Matek kvíz</h1>
+    <p>10 kérdés vár rád. Számold ki fejben vagy papíron, és írd be az eredményt!</p>
+    <p><b>Válassz nehézséget:</b></p>
+    <div class="levels">
+      <label><input type="radio" name="level" value="1"><span>🌱 Könnyű</span></label>
+      <label><input type="radio" name="level" value="2" checked><span>⭐ Közepes</span></label>
+      <label><input type="radio" name="level" value="3"><span>🔥 Nehéz</span></label>
+    </div>
+    <button id="startBtn">Kezdés!</button>
+  </div>
+
+  <!-- Kvíz -->
+  <div id="quiz" class="hidden">
+    <div class="progress"><div id="bar"></div></div>
+    <div class="counter" id="counter"></div>
+    <div class="question" id="question"></div>
+    <input type="text" id="answer" inputmode="numeric" autocomplete="off" placeholder="?">
+    <div class="warn" id="warn"></div>
+    <button id="nextBtn">Tovább ➜</button>
+  </div>
+
+  <!-- Eredmény -->
+  <div id="result" class="hidden">
+    <h1>Eredmény</h1>
+    <div class="score" id="score"></div>
+    <div class="msg" id="msg"></div>
+    <div class="results" id="list"></div>
+    <button id="againBtn">🔁 Új játék</button>
+  </div>
+
+</div>
+
+<script>
+const TOTAL = 10;
+let questions = [];
+let userAnswers = [];
+let current = 0;
+
+const $ = id => document.getElementById(id);
+const rnd = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+/* ---------- Feladatgenerátorok szintenként ---------- */
+const generators = {
+  1: [ // könnyű
+    () => { const a = rnd(10, 60), b = rnd(10, 40); return { text: `${a} + ${b}`, answer: a + b }; },
+    () => { const a = rnd(30, 100), b = rnd(10, a - 1); return { text: `${a} − ${b}`, answer: a - b }; },
+    () => { const a = rnd(2, 10), b = rnd(2, 10); return { text: `${a} × ${b}`, answer: a * b }; },
+    () => { const b = rnd(2, 10), r = rnd(2, 10); return { text: `${b * r} ÷ ${b}`, answer: r }; },
+  ],
+  2: [ // közepes (3. osztály)
+    () => { const a = rnd(100, 600), b = rnd(100, 390); return { text: `${a} + ${b}`, answer: a + b }; },
+    () => { const a = rnd(300, 999), b = rnd(100, a - 50); return { text: `${a} − ${b}`, answer: a - b }; },
+    () => { const a = rnd(11, 99), b = rnd(2, 9); return { text: `${a} × ${b}`, answer: a * b }; },
+    () => { const b = rnd(2, 9), r = rnd(11, 99); return { text: `${b * r} ÷ ${b}`, answer: r }; },
+    () => { const a = rnd(6, 10), b = rnd(6, 10); return { text: `${a} × ${b}`, answer: a * b }; },
+  ],
+  3: [ // nehéz
+    () => { const a = rnd(11, 40), b = rnd(11, 40); return { text: `${a} × ${b}`, answer: a * b }; },
+    () => { const a = rnd(100, 999), b = rnd(100, 999); return { text: `${a} + ${b}`, answer: a + b }; },
+    () => { const a = rnd(500, 1500), b = rnd(100, a - 100); return { text: `${a} − ${b}`, answer: a - b }; },
+    () => { const b = rnd(3, 9), r = rnd(30, 150); return { text: `${b * r} ÷ ${b}`, answer: r }; },
+    () => { const a = rnd(100, 300), b = rnd(3, 9); return { text: `${a} × ${b}`, answer: a * b }; },
+  ]
+};
+
+function generateQuestions(level) {
+  const list = [];
+  const seen = new Set();
+  const gens = generators[level];
+  let i = 0;
+  while (list.length < TOTAL) {
+    // körbeforgatjuk a típusokat, hogy változatos legyen
+    const q = gens[i % gens.length]();
+    i++;
+    if (!seen.has(q.text)) {
+      seen.add(q.text);
+      list.push(q);
+    }
+  }
+  // összekeverjük
+  for (let j = list.length - 1; j > 0; j--) {
+    const k = rnd(0, j);
+    [list[j], list[k]] = [list[k], list[j]];
+  }
+  return list;
+}
+
+/* ---------- Játékmenet ---------- */
+function startGame() {
+  const level = document.querySelector('input[name="level"]:checked').value;
+  questions = generateQuestions(level);
+  userAnswers = [];
+  current = 0;
+  $('start').classList.add('hidden');
+  $('result').classList.add('hidden');
+  $('quiz').classList.remove('hidden');
+  showQuestion();
+}
+
+function showQuestion() {
+  $('question').textContent = questions[current].text + ' = ?';
+  $('counter').textContent = `${current + 1}. kérdés / ${TOTAL}`;
+  $('bar').style.width = (current / TOTAL * 100) + '%';
+  $('answer').value = '';
+  $('warn').textContent = '';
+  $('nextBtn').textContent = current === TOTAL - 1 ? 'Befejezés ✔' : 'Tovább ➜';
+  $('answer').focus();
+}
+
+function next() {
+  const val = $('answer').value.trim();
+  if (val === '' || isNaN(Number(val))) {
+    $('warn').textContent = 'Írj be egy számot!';
+    $('answer').focus();
+    return;
+  }
+  userAnswers.push(Number(val));
+  current++;
+  if (current >= TOTAL) {
+    showResult();
+  } else {
+    showQuestion();
+  }
+}
+
+function showResult() {
+  $('quiz').classList.add('hidden');
+  $('result').classList.remove('hidden');
+
+  let correct = 0;
+  let html = '';
+  questions.forEach((q, i) => {
+    const ok = userAnswers[i] === q.answer;
+    if (ok) correct++;
+    html += `<div class="row ${ok ? 'ok' : 'bad'}">
+      <span class="q">${ok ? '✅' : '❌'} ${q.text}</span>
+      <span class="a">${ok
+        ? `<b>${q.answer}</b>`
+        : `A te válaszod: <s>${userAnswers[i]}</s><br>Helyes: <b>${q.answer}</b>`}</span>
+    </div>`;
+  });
+
+  $('score').textContent = `${correct} / ${TOTAL}`;
+  $('list').innerHTML = html;
+
+  let msg;
+  if (correct === 10) msg = '🏆 Tökéletes! Igazi matekzseni vagy! (jeles 5)';
+  else if (correct >= 8) msg = '🌟 Nagyon ügyes vagy! (jó 4)';
+  else if (correct >= 5) msg = '👍 Szép munka, még egy kis gyakorlás és menni fog! (közepes 3)';
+  else if (correct >= 3) msg = '🙂 Gyakorolj még egy kicsit, menni fog! (elégséges 2)';
+  else msg = '💪 Ne add fel, próbáld újra! (1)';
+  $('msg').textContent = msg;
+}
+
+function restart() {
+  $('result').classList.add('hidden');
+  $('start').classList.remove('hidden');
+}
+
+/* ---------- Események ---------- */
+$('startBtn').addEventListener('click', startGame);
+$('nextBtn').addEventListener('click', next);
+$('againBtn').addEventListener('click', restart);
+$('answer').addEventListener('keydown', e => { if (e.key === 'Enter') next(); });
+</script>
+</body>
+</html>
