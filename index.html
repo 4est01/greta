@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greta – Interaktív gyakorlóalkalmazások</title>
+<style>
+  :root{
+    --bg1:#eef2ff; --bg2:#e6f7f5; --card:#ffffff; --ink:#1d2340; --ink2:#5b6386;
+    --brand:#5b5bd6; --brand2:#7c5cff; --teal:#0fa3a3;
+    --r:22px; --shadow:0 10px 30px rgba(30,40,90,.10);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:linear-gradient(160deg,var(--bg1),var(--bg2));
+    min-height:100vh; line-height:1.45;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:28px 16px 48px}
+  .top{display:flex;align-items:center;gap:12px;padding:6px 2px 22px}
+  .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(135deg,var(--brand2),var(--teal));color:#fff;font-size:1.5rem;box-shadow:var(--shadow)}
+  h1{margin:0;font-size:1.5rem;letter-spacing:-.02em}
+  .sub{margin:2px 0 0;color:var(--ink2);font-size:.95rem}
+  .grid{display:grid;gap:16px}
+  .card{
+    display:block;text-decoration:none;color:inherit;background:var(--card);
+    border-radius:var(--r);padding:20px 22px;box-shadow:var(--shadow);
+    border:1px solid #e6e8f5;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 14px 34px rgba(30,40,90,.16);outline:none}
+  .card .emoji{font-size:2rem;line-height:1}
+  .card h2{margin:10px 0 6px;font-size:1.15rem}
+  .card p{margin:0;color:var(--ink2);font-size:.95rem}
+  .tag{display:inline-block;margin-top:12px;font-size:.8rem;font-weight:600;color:#fff;
+    background:linear-gradient(135deg,var(--brand2),var(--teal));padding:4px 12px;border-radius:999px}
+  .tag.amber{background:linear-gradient(135deg,#f0a020,#e8528f)}
+  .tag.blue{background:linear-gradient(135deg,#2563EB,#0fa3a3)}
+  footer{margin-top:28px;text-align:center;color:var(--ink2);font-size:.85rem}
+  footer a{color:var(--brand)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">🎒</div>
+    <div>
+      <h1>Greta – gyakorlóalkalmazások</h1>
+      <p class="sub">3. osztály • matematika és magyar • ingyen, böngészőben</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <a class="card" href="helyesiras-kviz-3-osztaly.html">
+      <div class="emoji">✍️</div>
+      <h2>Helyesíráskvíz – 3. osztály</h2>
+      <p>ly vagy j? ö vagy ő? ü vagy ű? u vagy ú? 621 szó, témaválasztás és időmérés.</p>
+      <span class="tag">Magyar</span>
+    </a>
+
+    <a class="card" href="kenguru_3_4_gyakorlo.html">
+      <div class="emoji">🦘</div>
+      <h2>Kenguru Matekverseny Gyakorló – 3–4. osztály</h2>
+      <p>120 feladat a 2022–2026-os versenyekből, szűrés év és téma szerint, gyakorló és verseny mód, statisztikák.</p>
+      <span class="tag amber">Matematika</span>
+    </a>
+
+    <a class="card" href="teszt.html">
+      <div class="emoji">🔢</div>
+      <h2>Matek kvíz – 3. osztály</h2>
+      <p>Véletlenszerűen generált feladatok három nehézségi szinten, 10 kérdéses tesztek.</p>
+      <span class="tag blue">Matematika</span>
+    </a>
+  </div>
+
+  <footer>
+    A programok offline is működnek · <a href="https://github.com/4est01/greta">forráskód a GitHubon</a>
+  </footer>
+</div>
+</body>
+</html>

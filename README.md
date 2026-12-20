@@ -4,6 +4,8 @@ Egymagukban álló, teljes egészében böngészőben futó interaktív alkalmaz
 gyerekeknek: magyar nyelvtan (helyesírás) és matematika. Nincs telepítés és
 nincs szükség internetkapcsolatra – csak meg kell nyitni a fájlokat egy böngészőben.
 
+**🌐 Próbáld ki online:** <https://4est01.github.io/greta/>
+
 ## Tartalom
 
 | Fájl | Leírás |
