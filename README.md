@@ -1,8 +1,9 @@
 # Greta – Interaktív gyakorlóeszközök 3. osztályosoknak
 
 Egymagukban álló, teljes egészében böngészőben futó interaktív alkalmazások
-gyerekeknek: magyar nyelvtan (helyesírás) és matematika. Nincs telepítés és
-nincs szükség internetkapcsolatra – csak meg kell nyitni a fájlokat egy böngészőben.
+gyerekeknek: magyar nyelvtan (helyesírás), matematika és egy steampunk
+pasziánsz. Nincs telepítés és nincs szükség internetkapcsolatra – csak meg
+kell nyitni a fájlokat egy böngészőben.
 
 **🌐 Próbáld ki online:** <https://4est01.github.io/greta/>
 
@@ -13,6 +14,7 @@ nincs szükség internetkapcsolatra – csak meg kell nyitni a fájlokat egy bö
 | `helyesiras-kviz-3-osztaly.html` | **Helyesíráskvíz 3. osztályosoknak** – „ly vagy j?”, „ö vagy ő?”, „ü vagy ű?”, „u vagy ú?”. Összesen 621 szó (ly–j: 258, ü–ű: 129, u–ú: 142, ö–ő: 92), témaválasztás, időmérés, a megoldott szavak naplózása. |
 | `kenguru_3_4_gyakorlo.html` | **Kenguru Matekverseny Gyakorló 3–4. osztály** – 120 feladat a 2022–2026-os versenyekből (évenként 24), szűrés év és téma szerint, Gyakorló és Verseny mód, pontozás, időmérés és statisztikák. |
 | `teszt.html` | **Matek kvíz – 3. osztály** – véletlenszerűen generált matek-feladatok, három nehézségi szint (könnyű, közepes, nehéz), 10 kérdéses tesztek. |
+| `passziansz.html` | **Időműves – Steampunk pasziánsz** – böngészőben játszható Klondike pasziánsz: 5 kártyapakli-választás, „Napi szerkezet” napi kihívás, 1 vagy 3 lapos húzás, tipp, visszavonás és automata, pont- és időmérés. Forrása a `passziansz/` mappában (Vite + React). |
 
 ## Használat
 
